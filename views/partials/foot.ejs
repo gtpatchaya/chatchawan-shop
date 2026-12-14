@@ -38,7 +38,6 @@
     <div class="container footer-bottom">
       <span>&copy; <%= new Date().getFullYear() %> <%= shop.name %></span>
       <% if (locals.visits) { %><span class="visit-count"><%- icon('eye') %>ผู้เข้าชมวันนี้ <strong><%= visits.today.toLocaleString('th-TH') %></strong> · ทั้งหมด <strong><%= visits.total.toLocaleString('th-TH') %></strong> คน</span><% } %>
-      <a href="/admin">สำหรับเจ้าของร้าน</a>
     </div>
   </footer>
   <nav class="bottom-nav" aria-label="เมนูด่วน">
