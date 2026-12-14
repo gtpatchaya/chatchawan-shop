@@ -43,7 +43,7 @@
     </div>
   </a>
   <% if (canBuy) { %>
-    <a class="btn btn-buy product-card-buy" href="/go/<%= product.id %>" target="_blank" rel="noopener nofollow sponsored"><%- icon('cart') %>ซื้อเลย</a>
+    <a class="buy-icon" href="/go/<%= product.id %>" target="_blank" rel="noopener nofollow sponsored" aria-label="ซื้อเลยที่ <%= platform.name %>" title="ซื้อเลยที่ <%= platform.name %>"><%- icon('cart') %></a>
   <% } else if (product.status === 'available' && shop.lineId) { %>
     <a class="btn btn-line product-card-buy" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %>สอบถาม</a>
   <% } %>

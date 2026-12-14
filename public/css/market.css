@@ -748,3 +748,50 @@ body:has(.mobile-buybar) .site-footer {
     grid-template-columns: 1.4fr 1fr 1fr 1fr;
   }
 }
+
+/* ---------- แก้ปุ่มค้นหาในกล่องค้นหาหน้าแรก (มือถือจอแคบ) ---------- */
+.market-search .btn {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.market-search .icon {
+  flex-shrink: 0;
+}
+
+/* ---------- ปุ่มซื้อแบบไอคอนตะกร้า (สินค้า affiliate) ---------- */
+.product-card.is-affiliate {
+  position: relative;
+}
+
+.product-card.is-affiliate .product-body {
+  padding-right: 54px;
+}
+
+.buy-icon {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--price);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(217, 105, 43, 0.35);
+  transition: transform 0.15s, background 0.15s;
+}
+
+.buy-icon .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.buy-icon:hover {
+  background: #c45a21;
+  transform: scale(1.06);
+}
