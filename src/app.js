@@ -79,6 +79,8 @@ app.use(async (req, res, next) => {
   next();
 });
 
+app.use(require('./lib/visits').middleware);
+
 app.use('/admin', require('./routes/admin'));
 app.use('/', require('./routes/public'));
 

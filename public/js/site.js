@@ -131,6 +131,23 @@
     update();
   });
 
+  // ตัวกรองอำเภอของเบอร์ช่าง
+  document.querySelectorAll('[data-mech-filter]').forEach(function (bar) {
+    var section = bar.closest('section');
+    var track = section && section.querySelector('[data-fb-track]');
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-area]');
+      if (!btn || !track) return;
+      bar.querySelectorAll('button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      var area = btn.getAttribute('data-area');
+      track.querySelectorAll('[data-area]').forEach(function (card) {
+        card.hidden = Boolean(area) && card.getAttribute('data-area') !== area;
+      });
+      track.scrollLeft = 0;
+      track.dispatchEvent(new Event('scroll'));
+    });
+  });
+
   // Product gallery
   document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
     var track = gallery.querySelector('[data-gallery-track]');

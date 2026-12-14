@@ -76,6 +76,13 @@
       <span class="muted small">แต่ละลิงก์จะเป็นการ์ด 1 อันบนหน้าแรก กดดูคลิปบนเว็บได้เลย แสดงสูงสุด 12 อัน ได้ลิงก์จาก Facebook: กด ... ที่โพสต์ &rarr; คัดลอกลิงก์ เว้นว่างไว้ถ้าไม่อยากแสดง</span>
     </label>
 
+    <h2 class="card-title">ช่างใกล้ฉัน (หน้าแรก)</h2>
+    <label class="field">
+      <span>รายชื่ออู่/ช่าง บรรทัดละ 1 ร้าน</span>
+      <textarea name="mechanics" rows="10" maxlength="12000" placeholder="กุดรัง | อู่ช่างเอ | 081-234-5678 | ซ่อมรถทั่วไป | 4.8 | 12 | https://maps.google.com/..."><%= shopSettings.mechanics || '' %></textarea>
+      <span class="muted small">รูปแบบ: อำเภอ | ชื่อร้าน | เบอร์โทร | ประเภทงาน | คะแนน Google | จำนวนรีวิว | ลิงก์ Google Maps (คะแนน รีวิว และลิงก์ เว้นได้) เว้นว่างทั้งช่องถ้าไม่อยากแสดง</span>
+    </label>
+
     <div class="form-actions">
       <button class="btn btn-primary btn-lg" type="submit"><%- icon('check') %>บันทึกการตั้งค่า</button>
       <a class="btn btn-ghost" href="/admin">ยกเลิก</a>
