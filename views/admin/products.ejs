@@ -43,6 +43,7 @@
             <span><%= p.images.length %> รูป</span>
             <% if (!p.is_published) { %><span class="tag tag-muted">ซ่อนอยู่</span><% } %>
             <% if (p.is_featured) { %><span class="tag tag-accent">แนะนำ</span><% } %>
+            <% if (p.affiliate_url) { %><span class="tag tag-muted">กดซื้อ <%= p.click_count || 0 %> ครั้ง</span><% } %>
           </div>
         </div>
         <form class="admin-item-status" method="post" action="/admin/products/<%= p.id %>/status">

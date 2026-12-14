@@ -3,9 +3,13 @@
   const params = new URLSearchParams();
   if (filters.q) params.set('q', filters.q);
   if (filters.category) params.set('category', filters.category.slug);
+  if (filters.kind) params.set('kind', filters.kind);
   if (filters.sort !== 'newest') params.set('sort', filters.sort);
   const query = params.toString();
-  const sortQs = filters.sort !== 'newest' ? `?sort=${filters.sort}` : '';
+  const keep = new URLSearchParams();
+  if (filters.kind) keep.set('kind', filters.kind);
+  if (filters.sort !== 'newest') keep.set('sort', filters.sort);
+  const sortQs = keep.toString() ? `?${keep.toString()}` : '';
 %>
 <section class="page-head">
   <div class="container">
@@ -15,12 +19,24 @@
   </div>
 </section>
 
+<section class="section section-tight">
+  <div class="container">
+    <div class="kind-tabs">
+      <a class="<%= !filters.kind ? 'active' : '' %>" href="/products<%= filters.category ? '?category=' + encodeURIComponent(filters.category.slug) : '' %>">ทั้งหมด</a>
+      <% Object.keys(KINDS).forEach(function (k) { %>
+        <a class="<%= filters.kind === k ? 'active' : '' %> kind-<%= k %>" href="/products?kind=<%= k %><%= filters.category ? '&category=' + encodeURIComponent(filters.category.slug) : '' %>"><%= KINDS[k] %></a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
 <section class="section section-tight filter-bar">
   <div class="container filter-inner">
     <%- include('partials/category-chips', { categories, active: filters.category && filters.category.slug, sortQs }) %>
     <form class="sort-form" method="get" action="/products" data-auto-submit>
       <% if (filters.q) { %><input type="hidden" name="q" value="<%= filters.q %>"><% } %>
       <% if (filters.category) { %><input type="hidden" name="category" value="<%= filters.category.slug %>"><% } %>
+      <% if (filters.kind) { %><input type="hidden" name="kind" value="<%= filters.kind %>"><% } %>
       <label for="sort" class="visually-hidden">เรียงตาม</label>
       <select id="sort" name="sort">
         <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>ล่าสุด</option>

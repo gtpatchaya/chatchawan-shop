@@ -48,10 +48,31 @@ function slugify(text) {
     .replace(/^-+|-+$/g, '');
 }
 
+// ร้านปลายทางของลิงก์ affiliate (ใช้แสดงป้าย "ซื้อที่ Shopee" ฯลฯ)
+const PLATFORMS = [
+  { key: 'shopee', name: 'Shopee', test: /shopee\.|shp\.ee/i },
+  { key: 'lazada', name: 'Lazada', test: /lazada\.|lzd\./i },
+  { key: 'tiktok', name: 'TikTok Shop', test: /tiktok\.|vt\.tiktok/i },
+  { key: 'line', name: 'LINE Shopping', test: /shop\.line\.me/i },
+];
+
+function platformOf(url) {
+  const u = String(url || '');
+  if (!u) return null;
+  return PLATFORMS.find((p) => p.test.test(u)) || { key: 'other', name: 'ร้านค้าออนไลน์' };
+}
+
+function discountPercent(product) {
+  const o = Number(product.original_price);
+  const p = Number(product.price);
+  if (!o || !p || o <= p) return 0;
+  return Math.round((1 - p / o) * 100);
+}
+
 // รหัสสั้นๆ ที่เปลี่ยนตามรูป ใช้ต่อท้ายลิงก์แชร์ (?v=) ให้ Facebook ดึงรูปใหม่เมื่อรูปเปลี่ยน
 function shareVersion(value) {
   if (!value) return '';
   return require('crypto').createHash('sha1').update(String(value)).digest('hex').slice(0, 8);
 }
 
-module.exports = { CONDITIONS, STATUSES, formatPrice, formatDate, phoneHref, lineHref, slugify, shareVersion };
+module.exports = { CONDITIONS, STATUSES, formatPrice, formatDate, phoneHref, lineHref, slugify, shareVersion, platformOf, discountPercent };

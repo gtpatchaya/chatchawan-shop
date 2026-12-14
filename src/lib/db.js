@@ -68,6 +68,8 @@ async function listProducts({
   status = '',
   featured = false,
   excludeId = null,
+  kind = '',      // 'affiliate' = มีลิงก์ซื้อภายนอก | 'own' = ของในร้าน
+  deals = false,  // เฉพาะที่มีราคาของใหม่ให้เทียบ (ลดราคา)
   page = 1,
   pageSize = 12,
   admin = false,
@@ -82,6 +84,9 @@ async function listProducts({
   if (categoryId) query = query.eq('category_id', categoryId);
   if (featured) query = query.eq('is_featured', true);
   if (excludeId) query = query.neq('id', excludeId);
+  if (kind === 'affiliate') query = query.neq('affiliate_url', '');
+  if (kind === 'own') query = query.eq('affiliate_url', '');
+  if (deals) query = query.not('original_price', 'is', null).gt('original_price', 0);
 
   const term = cleanSearch(q);
   if (term) {
@@ -126,6 +131,28 @@ async function deleteProduct(id) {
     await supabase().storage.from(config.supabase.bucket).remove(images.map((i) => i.path));
   }
   return check(await supabase().from('products').delete().eq('id', id));
+}
+
+// นับคลิกปุ่ม "ซื้อเลย" ถ้ายังไม่ได้รัน SQL เพิ่มฟังก์ชันนี้ จะข้ามไปเงียบๆ ไม่กระทบการ redirect
+async function countClick(id) {
+  try {
+    const { error } = await supabase().rpc('increment_product_clicks', { pid: id });
+    if (error) console.error('นับคลิกไม่สำเร็จ:', error.message);
+  } catch (err) {
+    console.error('นับคลิกไม่สำเร็จ:', err.message);
+  }
+}
+
+// รายการสำหรับ sitemap: id และวันที่แก้ไขล่าสุดของสินค้าที่เผยแพร่
+async function listProductIdsForSitemap() {
+  return check(
+    await supabase()
+      .from('products')
+      .select('id, updated_at')
+      .eq('is_published', true)
+      .order('updated_at', { ascending: false })
+      .limit(5000),
+  );
 }
 
 async function countProducts() {
@@ -267,6 +294,8 @@ module.exports = {
   updateProduct,
   deleteProduct,
   countProducts,
+  countClick,
+  listProductIdsForSitemap,
   getSettings,
   saveSettings,
   uploadImage,

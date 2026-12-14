@@ -4,7 +4,8 @@
     ? Math.round((1 - product.price / product.original_price) * 100) : 0;
   const ask = `สนใจสินค้า: ${product.title} (${fmt.formatPrice(product.price)})`;
   // มีลิงก์ affiliate และยังพร้อมขาย -> แสดงปุ่ม "ซื้อเลย" อย่างเดียว (ซ่อน LINE/โทร)
-  const hasBuy = product.affiliate_url && product.status === 'available';
+  const platform = fmt.platformOf(product.affiliate_url);
+  const hasBuy = platform && product.status === 'available';
 %>
 <section class="section section-top">
   <div class="container">
@@ -49,7 +50,7 @@
 
       <div class="detail-info">
         <div class="detail-tags">
-          <span class="condition condition-<%= product.condition %>"><%= fmt.CONDITIONS[product.condition] %></span>
+          <% if (platform) { %><span class="condition condition-like_new">ของใหม่ 100%</span><% } else { %><span class="condition condition-<%= product.condition %>"><%= fmt.CONDITIONS[product.condition] %></span><% } %>
           <span class="status-pill status-<%= product.status %>"><span class="dot"></span><%= fmt.STATUSES[product.status] %></span>
         </div>
         <h1 class="detail-title"><%= product.title %></h1>
@@ -59,7 +60,7 @@
           <span class="price price-lg"><%= fmt.formatPrice(product.price) %></span>
           <% if (discount > 0) { %>
             <span class="price-old"><%= fmt.formatPrice(product.original_price) %></span>
-            <span class="price-save">ถูกกว่าของใหม่ <%= discount %>%</span>
+            <span class="price-save"><%= platform ? 'ลด' : 'ถูกกว่าของใหม่' %> <%= discount %>%</span>
           <% } %>
         </div>
 
@@ -72,7 +73,8 @@
 
         <div class="detail-actions">
           <% if (hasBuy) { %>
-            <a class="btn btn-primary btn-lg" href="<%= product.affiliate_url %>" target="_blank" rel="noopener nofollow sponsored"><%- icon('cart') %>ซื้อเลย</a>
+            <a class="btn btn-buy btn-lg" href="/go/<%= product.id %>" target="_blank" rel="noopener nofollow sponsored"><%- icon('cart') %>ซื้อเลยที่ <%= platform.name %></a>
+            <p class="buy-note"><%- icon('shield') %>สั่งซื้อและชำระเงินผ่าน <%= platform.name %> โดยตรง ได้รับการคุ้มครองผู้ซื้อตามเงื่อนไขของ <%= platform.name %></p>
           <% } else { %>
             <% if (shop.lineId) { %><a class="btn btn-line btn-lg" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %>สอบถาม / สั่งซื้อทาง LINE</a><% } %>
             <% if (shop.phone) { %><a class="btn btn-outline btn-lg" href="<%= fmt.phoneHref(shop.phone) %>"><%- icon('phone') %>โทร <%= shop.phone %></a><% } %>
@@ -102,16 +104,22 @@
           <% if (product.category) { %><div><dt>หมวดหมู่</dt><dd><%= product.category.name %></dd></div><% } %>
           <% if (product.brand) { %><div><dt>ยี่ห้อ</dt><dd><%= product.brand %></dd></div><% } %>
           <% if (product.part_number) { %><div><dt>รหัสอะไหล่</dt><dd><%= product.part_number %></dd></div><% } %>
-          <div><dt>สภาพ</dt><dd><%= fmt.CONDITIONS[product.condition] %></dd></div>
-          <div><dt>จำนวน</dt><dd><%= product.quantity %> ชิ้น</dd></div>
+          <div><dt>สภาพ</dt><dd><%= platform ? 'ของใหม่' : fmt.CONDITIONS[product.condition] %></dd></div>
+          <% if (platform) { %><div><dt>สั่งซื้อที่</dt><dd><%= platform.name %></dd></div><% } else { %><div><dt>จำนวน</dt><dd><%= product.quantity %> ชิ้น</dd></div><% } %>
           <div><dt>ลงขายเมื่อ</dt><dd><%= fmt.formatDate(product.created_at) %></dd></div>
           <div><dt>รหัสสินค้า</dt><dd><%= product.id.slice(0, 8).toUpperCase() %></dd></div>
         </dl>
 
         <div class="assure">
-          <div><%- icon('shield') %><span>ตรวจสภาพก่อนส่งมอบ</span></div>
-          <div><%- icon('store') %><span>มาดูของที่ร้านได้</span></div>
-          <div><%- icon('camera') %><span>ขอภาพเพิ่มได้</span></div>
+          <% if (platform) { %>
+            <div><%- icon('shield') %><span>คุ้มครองผู้ซื้อโดย <%= platform.name %></span></div>
+            <div><%- icon('truck') %><span>จัดส่งถึงบ้าน</span></div>
+            <div><%- icon('chat') %><span>ถามรุ่นรถก่อนซื้อได้</span></div>
+          <% } else { %>
+            <div><%- icon('shield') %><span>ตรวจสภาพก่อนส่งมอบ</span></div>
+            <div><%- icon('store') %><span>มาดูของที่ร้านได้</span></div>
+            <div><%- icon('camera') %><span>ขอภาพเพิ่มได้</span></div>
+          <% } %>
         </div>
       </div>
     </div>
@@ -136,7 +144,7 @@
 <div class="mobile-buybar">
   <div><small>ราคา</small><strong><%= fmt.formatPrice(product.price) %></strong></div>
   <% if (hasBuy) { %>
-    <a class="btn btn-primary" href="<%= product.affiliate_url %>" target="_blank" rel="noopener nofollow sponsored"><%- icon('cart') %>ซื้อเลย</a>
+    <a class="btn btn-buy" href="/go/<%= product.id %>" target="_blank" rel="noopener nofollow sponsored"><%- icon('cart') %>ซื้อเลย</a>
   <% } else { %>
     <% if (shop.phone) { %><a class="icon-btn icon-btn-lg" href="<%= fmt.phoneHref(shop.phone) %>" aria-label="โทรหาร้าน"><%- icon('phone') %></a><% } %>
     <% if (shop.lineId) { %><a class="btn btn-line" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %>ทัก LINE</a><% } %>

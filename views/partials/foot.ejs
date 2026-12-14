@@ -32,6 +32,13 @@
       <a href="/admin">สำหรับเจ้าของร้าน</a>
     </div>
   </footer>
+  <nav class="bottom-nav" aria-label="เมนูด่วน">
+    <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>"><%- icon('home') %><span>หน้าแรก</span></a>
+    <a href="/products" class="<%= currentPath === '/products' ? 'active' : '' %>"><%- icon('list') %><span>สินค้า</span></a>
+    <a href="/products?kind=deals"><%- icon('flame') %><span>ดีลเด็ด</span></a>
+    <% if (shop.lineId) { %><a href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %><span>LINE</span></a><% } %>
+    <% if (shop.phone) { %><a href="<%= fmt.phoneHref(shop.phone) %>"><%- icon('phone') %><span>โทร</span></a><% } %>
+  </nav>
   <script src="/js/site.js" defer></script>
 </body>
 </html>

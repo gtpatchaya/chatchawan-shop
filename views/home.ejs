@@ -1,65 +1,84 @@
 <%- include('partials/head') %>
+<%
+  // ไอคอนหมวดหมู่ตาม slug (ถ้าไม่ตรง ใช้กล่องสินค้า)
+  const catIcon = { engine: 'wrench', suspension: 'car', electrical: 'bolt', body: 'layers', lights: 'lamp', wheels: 'wheel', interior: 'seat', others: 'box' };
+%>
 
-<section class="hero <%= shop.heroImageUrl ? 'hero-has-cover' : '' %>">
+<section class="market-hero <%= shop.heroImageUrl ? 'has-cover' : '' %>">
   <% if (shop.heroImageUrl) { %><img class="hero-bg" src="<%= shop.heroImageUrl %>" alt="" aria-hidden="true" fetchpriority="high"><% } %>
-  <div class="container hero-inner">
-    <div class="hero-copy">
-      <span class="eyebrow"><%- icon('store') %>ร้าน<%= shop.name %></span>
-      <h1>อะไหล่มือสองคุณภาพ<br><span>ราคาจับต้องได้</span></h1>
-      <p><%= shop.tagline %> ทุกชิ้นคัดสภาพและถ่ายภาพจากของจริง ดูรายละเอียดครบก่อนตัดสินใจ</p>
-      <form class="hero-search" action="/products" method="get" role="search">
-        <%- icon('search') %>
-        <input type="search" name="q" placeholder="เช่น ไดชาร์จ, ไฟหน้า Vios, กระจกมองข้าง" aria-label="ค้นหาสินค้า">
-        <button class="btn btn-primary" type="submit">ค้นหา</button>
-      </form>
-      <div class="hero-stats">
-        <div><strong><%= latest.total %></strong><span>รายการพร้อมขาย</span></div>
-        <div><strong><%= categories.length %></strong><span>หมวดหมู่</span></div>
-      </div>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      <div class="hero-card hero-card-a"><%- icon('shield') %><span>ตรวจเช็คสภาพ<br>ก่อนลงขาย</span></div>
-      <div class="hero-card hero-card-b"><%- icon('camera') %><span>ภาพถ่าย<br>จากสินค้าจริง</span></div>
-      <div class="hero-card hero-card-c"><%- icon('chat') %><span>สอบถามได้<br>ก่อนซื้อ</span></div>
-      <div class="hero-ring"></div>
+  <div class="container">
+    <form class="market-search" action="/products" method="get" role="search">
+      <%- icon('search') %>
+      <input type="search" name="q" placeholder="ค้นหาอะไหล่ รุ่นรถ น้ำมันเครื่อง ยาง..." aria-label="ค้นหาสินค้า">
+      <button class="btn btn-buy btn-sm" type="submit">ค้นหา</button>
+    </form>
+    <div class="market-hero-copy">
+      <h1>อะไหล่มือสองคัดสภาพ และของใหม่ราคาดี</h1>
+      <p><%= shop.tagline %></p>
     </div>
   </div>
 </section>
 
 <section class="section section-tight">
   <div class="container">
-    <%- include('partials/category-chips', { categories, active: null, sortQs: '' }) %>
+    <div class="cat-grid">
+      <a class="cat-tile cat-tile-hot" href="/products?kind=deals"><span class="cat-icon"><%- icon('flame') %></span><span>ดีลลดราคา</span></a>
+      <a class="cat-tile" href="/products?kind=affiliate"><span class="cat-icon"><%- icon('bag') %></span><span>ของใหม่ราคาดี</span></a>
+      <a class="cat-tile" href="/products?kind=own"><span class="cat-icon"><%- icon('store') %></span><span>มือสองในร้าน</span></a>
+      <% categories.slice(0, 5).forEach(function (c) { %>
+        <a class="cat-tile" href="/products?category=<%= encodeURIComponent(c.slug) %>"><span class="cat-icon"><%- icon(catIcon[c.slug] || 'box') %></span><span><%= c.name %></span></a>
+      <% }) %>
+    </div>
   </div>
 </section>
 
-<% if (featured.length) { %>
-<section class="section">
+<% if (deals.length) { %>
+<section class="section market-section deals-section">
   <div class="container">
     <div class="section-head">
-      <div>
-        <span class="eyebrow"><%- icon('star') %>แนะนำจากร้าน</span>
-        <h2>สินค้าแนะนำ</h2>
-      </div>
-      <div class="rail-controls">
-        <button type="button" class="icon-btn" data-rail-prev aria-label="เลื่อนซ้าย"><%- icon('chevronLeft') %></button>
-        <button type="button" class="icon-btn" data-rail-next aria-label="เลื่อนขวา"><%- icon('chevronRight') %></button>
-      </div>
+      <h2 class="section-title"><%- icon('flame') %>ดีลเด็ด ถูกกว่าราคาเต็ม</h2>
+      <a class="link-arrow" href="/products?kind=deals">ดูทั้งหมด <%- icon('chevronRight') %></a>
     </div>
     <div class="rail" data-rail>
-      <%- include('partials/product-cards', { products: featured }) %>
+      <%- include('partials/product-cards', { products: deals }) %>
     </div>
   </div>
 </section>
 <% } %>
 
-<section class="section">
+<% if (affiliate.length) { %>
+<section class="section market-section">
   <div class="container">
     <div class="section-head">
-      <div>
-        <span class="eyebrow"><%- icon('box') %>อัปเดตล่าสุด</span>
-        <h2>สินค้าเข้าใหม่</h2>
-      </div>
-      <a class="link-arrow" href="/products">ดูทั้งหมด <%- icon('arrowRight') %></a>
+      <h2 class="section-title"><%- icon('bag') %>ของใหม่ราคาดี สั่งออนไลน์ได้เลย</h2>
+      <a class="link-arrow" href="/products?kind=affiliate">ดูทั้งหมด <%- icon('chevronRight') %></a>
+    </div>
+    <div class="rail" data-rail>
+      <%- include('partials/product-cards', { products: affiliate }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (own.length) { %>
+<section class="section market-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title"><%- icon('store') %>อะไหล่มือสองคัดสภาพ จากร้าน</h2>
+      <a class="link-arrow" href="/products?kind=own">ดูทั้งหมด <%- icon('chevronRight') %></a>
+    </div>
+    <div class="rail" data-rail>
+      <%- include('partials/product-cards', { products: own }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section market-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title"><%- icon('star') %>สินค้าทั้งหมด</h2>
+      <a class="link-arrow" href="/products">ดูทั้งหมด <%- icon('chevronRight') %></a>
     </div>
     <%- include('partials/product-grid', { result: latest, query: '' }) %>
   </div>
@@ -67,22 +86,10 @@
 
 <section class="section">
   <div class="container">
-    <div class="trust-grid">
-      <div class="trust-item reveal">
-        <span class="trust-icon"><%- icon('shield') %></span>
-        <h3>คัดสภาพทุกชิ้น</h3>
-        <p>ระบุสภาพสินค้าชัดเจน ตั้งแต่เหมือนใหม่จนถึงขายเป็นซาก เลือกได้ตามงบ</p>
-      </div>
-      <div class="trust-item reveal">
-        <span class="trust-icon"><%- icon('camera') %></span>
-        <h3>ภาพจริงจากร้าน</h3>
-        <p>ถ่ายจากสินค้าชิ้นที่ขายจริง ขอดูภาพเพิ่มหรือวิดีโอได้ทาง LINE</p>
-      </div>
-      <div class="trust-item reveal">
-        <span class="trust-icon"><%- icon('store') %></span>
-        <h3>มีหน้าร้านจริง</h3>
-        <p>แวะมาดูของ ลองของ และรับสินค้าได้ที่ร้าน หรือสอบถามเรื่องการจัดส่ง</p>
-      </div>
+    <div class="trust-strip">
+      <div><%- icon('shield') %><span>มีหน้าร้านจริง ตรวจสภาพก่อนส่งมอบ</span></div>
+      <div><%- icon('truck') %><span>ของใหม่สั่งผ่าน Shopee / Lazada ได้รับการคุ้มครอง</span></div>
+      <div><%- icon('chat') %><span>สอบถามรุ่นรถก่อนซื้อได้ทาง LINE</span></div>
     </div>
   </div>
 </section>
@@ -92,7 +99,7 @@
     <div class="cta-band reveal">
       <div>
         <h2>หาอะไหล่ไม่เจอ?</h2>
-        <p>บอกรุ่นรถและชิ้นส่วนที่ต้องการ ทางร้านช่วยหาให้ เรามีสินค้าในร้านอีกมากที่ยังไม่ได้ลงเว็บ</p>
+        <p>บอกรุ่นรถและชิ้นส่วนที่ต้องการ ทางร้านช่วยหาให้ ทั้งของมือสองในร้านและของใหม่ราคาดี</p>
       </div>
       <div class="cta-actions">
         <% if (shop.lineId) { %><a class="btn btn-line" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %>ทัก LINE</a><% } %>

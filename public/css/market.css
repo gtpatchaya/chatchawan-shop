@@ -1,0 +1,658 @@
+/* ==========================================================
+   Marketplace look (แนว Shopee / Lazada) - โหลดทับ site.css
+   ========================================================== */
+:root {
+  --mk: #ee4d2d;
+  --mk-dark: #d73211;
+  --mk-soft: #fff1ed;
+  --mk-yellow: #ffd54a;
+  --price: #ee4d2d;
+  --accent: #ee4d2d;
+  --accent-soft: #fff1ed;
+  --bg: #f5f5f5;
+  --radius: 10px;
+  --radius-sm: 8px;
+}
+
+body {
+  background: var(--bg);
+}
+
+/* ---------- Header: orange bar ---------- */
+.site-header {
+  background: var(--mk);
+  color: #fff;
+  border-bottom: 0;
+}
+
+.site-header.scrolled {
+  box-shadow: 0 4px 16px rgba(238, 77, 45, 0.3);
+}
+
+.site-header .brand-mark {
+  background: #fff;
+  color: var(--mk);
+  box-shadow: none;
+}
+
+.site-header .brand-text small {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.header-search {
+  background: #fff;
+  border-color: #fff;
+  color: var(--muted);
+  border-radius: 6px;
+}
+
+.header-nav > a:not(.btn) {
+  color: #fff;
+}
+
+.header-nav > a:not(.btn):hover,
+.header-nav > a.active {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.site-header .btn-primary {
+  background: #fff;
+  color: var(--mk);
+}
+
+.site-header .btn-primary:hover {
+  background: var(--mk-soft);
+  box-shadow: none;
+}
+
+/* ---------- Buttons ---------- */
+.btn-buy {
+  background: var(--mk);
+  color: #fff;
+  border-radius: 6px;
+}
+
+.btn-buy:hover {
+  background: var(--mk-dark);
+  box-shadow: 0 6px 16px rgba(238, 77, 45, 0.3);
+}
+
+.btn-line {
+  border-radius: 6px;
+}
+
+/* ---------- Hero ---------- */
+.market-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 0 22px;
+  background: linear-gradient(160deg, #ff6a3d, var(--mk) 60%, #c9300f);
+}
+
+.market-hero.has-cover {
+  background: var(--mk);
+}
+
+.market-hero .hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.market-hero .container {
+  position: relative;
+}
+
+.market-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 5px 5px 14px;
+  background: #fff;
+  border-radius: 8px;
+  color: var(--muted);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.market-search input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 1rem;
+}
+
+.market-hero-copy {
+  margin-top: 16px;
+  color: #fff;
+}
+
+.market-hero-copy h1 {
+  font-size: clamp(1.25rem, 4.5vw, 2rem);
+  margin: 0 0 4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.market-hero-copy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
+
+@media (min-width: 900px) {
+  .market-hero {
+    padding: 28px 0 40px;
+  }
+
+  .market-search {
+    max-width: 720px;
+  }
+}
+
+/* แอปขายของควรโชว์สินค้าทันที ไม่ต้องรอเอฟเฟกต์ค่อยๆ ปรากฏ */
+.js .product-card.reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+/* ---------- Category tiles ---------- */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 12px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (min-width: 720px) {
+  .cat-grid {
+    grid-template-columns: repeat(8, 1fr);
+    padding: 16px;
+  }
+}
+
+.cat-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 2px;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  text-align: center;
+  line-height: 1.25;
+  color: var(--ink-2);
+  transition: background 0.2s;
+}
+
+.cat-tile:hover {
+  background: var(--mk-soft);
+}
+
+.cat-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--mk-soft);
+  color: var(--mk);
+}
+
+.cat-icon .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.cat-tile-hot .cat-icon {
+  background: var(--mk);
+  color: #fff;
+}
+
+.cat-tile-hot span:last-child {
+  color: var(--mk);
+  font-weight: 700;
+}
+
+/* ---------- Sections ---------- */
+.market-section {
+  padding: 10px 0;
+}
+
+.market-section .section-head {
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+.section-title .icon {
+  color: var(--mk);
+}
+
+.market-section .link-arrow {
+  color: var(--mk);
+  font-size: 0.9rem;
+}
+
+.deals-section .container > .section-head {
+  padding: 10px 14px 0;
+  margin: 0;
+}
+
+.deals-section .container {
+  position: relative;
+}
+
+.deals-section .rail {
+  padding-top: 10px;
+}
+
+@media (min-width: 1024px) {
+  .market-section .rail {
+    grid-auto-columns: calc(20% - 10px);
+    gap: 12px;
+  }
+}
+
+.rail {
+  grid-auto-columns: 44%;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .rail {
+    grid-auto-columns: 30%;
+    gap: 12px;
+  }
+}
+
+.rail-controls {
+  display: none;
+}
+
+/* ---------- Product cards ---------- */
+.product-grid {
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .product-grid {
+    gap: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.product-card {
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid transparent;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--mk);
+  box-shadow: 0 4px 14px rgba(238, 77, 45, 0.18);
+}
+
+.product-thumb {
+  background: #fff;
+}
+
+.product-thumb img {
+  object-fit: cover;
+}
+
+.product-card:hover .product-thumb img {
+  transform: none;
+}
+
+.off-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 3px 6px;
+  background: var(--mk-yellow);
+  color: var(--mk);
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 0 0 0 6px;
+  line-height: 1.3;
+}
+
+.badge-new {
+  background: var(--mk);
+  color: #fff;
+  top: 8px;
+  left: 0;
+  border-radius: 0 999px 999px 0;
+  padding: 3px 10px 3px 8px;
+  font-size: 0.72rem;
+}
+
+.badge-reserved,
+.badge-sold {
+  top: 8px;
+  left: 0;
+  border-radius: 0 999px 999px 0;
+  padding: 3px 10px 3px 8px;
+  font-size: 0.72rem;
+}
+
+.product-body {
+  padding: 8px 10px 10px;
+}
+
+.product-title {
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.35;
+  margin: 0 0 4px;
+  color: var(--ink);
+}
+
+.plat {
+  display: inline-block;
+  vertical-align: 1px;
+  margin-right: 4px;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+  background: var(--mk);
+}
+
+.plat-lazada {
+  background: #0f146d;
+}
+
+.plat-tiktok {
+  background: #111;
+}
+
+.plat-line {
+  background: #06c755;
+}
+
+.plat-other {
+  background: #555;
+}
+
+.plat-own {
+  background: var(--navy);
+}
+
+.product-compat {
+  font-size: 0.75rem;
+  margin: 0 0 4px;
+}
+
+.product-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.product-price-row .price {
+  color: var(--price);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.product-price-row .price-old {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.product-foot {
+  margin-top: 6px;
+  padding-top: 0;
+}
+
+.product-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.product-note .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--green);
+}
+
+.condition {
+  font-size: 0.7rem;
+  padding: 1px 8px;
+}
+
+.product-card-buy {
+  min-height: 40px;
+  font-size: 0.9rem;
+  border-radius: 0 0 6px 6px;
+}
+
+.product-card .btn-line.product-card-buy {
+  background: #fff;
+  color: var(--navy);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Kind tabs (หน้ารายการ) ---------- */
+.kind-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+
+.kind-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.kind-tabs a {
+  flex-shrink: 0;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.kind-tabs a.active {
+  background: var(--mk);
+  border-color: var(--mk);
+  color: #fff;
+}
+
+.kind-tabs a.kind-deals:not(.active) {
+  color: var(--mk);
+  border-color: var(--mk);
+}
+
+.chip.active {
+  background: var(--mk);
+  border-color: var(--mk);
+}
+
+.chip:hover {
+  border-color: var(--mk);
+  color: var(--mk);
+}
+
+.page-head {
+  padding-top: 16px;
+}
+
+/* ---------- Detail ---------- */
+.detail-price {
+  background: var(--mk-soft);
+  box-shadow: none;
+}
+
+.detail-price .price {
+  color: var(--price);
+}
+
+.price-save {
+  background: var(--mk);
+  color: #fff;
+}
+
+.buy-note {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.buy-note .icon {
+  margin-top: 3px;
+  color: var(--green);
+}
+
+.mobile-buybar strong {
+  color: var(--price);
+}
+
+/* ---------- Trust strip ---------- */
+.trust-strip {
+  display: grid;
+  gap: 8px;
+  padding: 12px 14px;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.trust-strip div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trust-strip .icon {
+  color: var(--mk);
+  flex-shrink: 0;
+}
+
+@media (min-width: 720px) {
+  .trust-strip {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 16px 20px;
+  }
+}
+
+.cta-band {
+  border-radius: var(--radius);
+}
+
+/* ---------- Bottom nav (มือถือ) ---------- */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+.bottom-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 4px 6px;
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.bottom-nav a .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.bottom-nav a.active {
+  color: var(--mk);
+}
+
+.footer-bottom {
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+}
+
+body:has(.mobile-buybar) .site-footer {
+  padding-bottom: 76px;
+}
+
+.mobile-buybar {
+  bottom: calc(58px + env(safe-area-inset-bottom));
+  border-bottom: 1px solid var(--line);
+}
+
+.site-footer {
+  margin-top: 16px;
+}
+
+@media (min-width: 900px) {
+  .bottom-nav {
+    display: none;
+  }
+
+  .footer-bottom {
+    padding-bottom: 20px;
+  }
+
+  body:has(.mobile-buybar) .site-footer {
+    padding-bottom: 0;
+  }
+
+  .mobile-buybar {
+    bottom: 0;
+  }
+}

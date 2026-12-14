@@ -36,6 +36,12 @@ create table if not exists public.products (
 
 -- เผื่อตารางถูกสร้างไว้ก่อนมีคอลัมน์ affiliate_url (รันซ้ำได้ ไม่พัง)
 alter table public.products add column if not exists affiliate_url text not null default '';
+-- นับจำนวนครั้งที่คนกด "ซื้อเลย" (ลิงก์ affiliate) ไว้ดูว่าสินค้าไหนทำรายได้
+alter table public.products add column if not exists click_count int not null default 0;
+
+create or replace function public.increment_product_clicks(pid uuid) returns void as $$
+  update public.products set click_count = click_count + 1 where id = pid;
+$$ language sql security definer;
 
 create index if not exists products_category_idx on public.products(category_id);
 create index if not exists products_created_idx  on public.products(created_at desc);

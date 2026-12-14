@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= title ? `${title} | ${shop.name}` : `${shop.name} - ${shop.tagline}` %></title>
   <meta name="description" content="<%= locals.metaDescription || `${shop.name} ${shop.tagline}` %>">
-  <meta name="theme-color" content="#16324f">
+  <meta name="theme-color" content="#ee4d2d">
+  <% if (locals.canonicalUrl) { %><link rel="canonical" href="<%= canonicalUrl %>"><% } %>
 
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="<%= locals.ogType || 'website' %>">
@@ -33,6 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/market.css">
+  <% if (locals.jsonLd) { %><script type="application/ld+json"><%- JSON.stringify(jsonLd).replace(/</g, "\\u003c") %></script><% } %>
   <script src="/js/early.js"></script>
 </head>
 <body>
@@ -51,6 +54,7 @@
         <input type="search" name="q" placeholder="ค้นหาอะไหล่ ยี่ห้อ รุ่นรถ..." value="<%= locals.filters ? filters.q : '' %>" aria-label="ค้นหาสินค้า">
       </form>
       <nav class="header-nav" aria-label="เมนูหลัก">
+        <a href="/products?kind=deals">ดีลลดราคา</a>
         <a href="/products" class="<%= currentPath.startsWith('/product') ? 'active' : '' %>">สินค้าทั้งหมด</a>
         <a href="/#contact">ติดต่อร้าน</a>
         <% if (shop.phone) { %>
