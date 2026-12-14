@@ -143,6 +143,15 @@ async function countClick(id) {
   }
 }
 
+async function countView(id) {
+  try {
+    const { error } = await supabase().rpc('increment_product_views', { pid: id });
+    if (error) console.error('นับยอดเข้าชมไม่สำเร็จ:', error.message);
+  } catch (err) {
+    console.error('นับยอดเข้าชมไม่สำเร็จ:', err.message);
+  }
+}
+
 // รายการสำหรับ sitemap: id และวันที่แก้ไขล่าสุดของสินค้าที่เผยแพร่
 async function listProductIdsForSitemap() {
   return check(
@@ -295,6 +304,7 @@ module.exports = {
   deleteProduct,
   countProducts,
   countClick,
+  countView,
   listProductIdsForSitemap,
   getSettings,
   saveSettings,

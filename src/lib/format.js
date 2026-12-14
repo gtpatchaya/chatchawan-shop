@@ -75,4 +75,14 @@ function shareVersion(value) {
   return require('crypto').createHash('sha1').update(String(value)).digest('hex').slice(0, 8);
 }
 
-module.exports = { CONDITIONS, STATUSES, formatPrice, formatDate, phoneHref, lineHref, slugify, shareVersion, platformOf, discountPercent };
+// ยอดเข้าชมแบบย่อ เช่น 950, 1.2พัน, 15พัน, 1.3หมื่น ให้สั้นพอวางบนการ์ดมือถือ
+function formatViews(n) {
+  const v = Math.max(0, Number(n) || 0);
+  if (v < 1000) return String(v);
+  if (v < 10000) return `${(v / 1000).toFixed(1).replace(/\.0$/, '')}พัน`;
+  if (v < 100000) return `${(v / 10000).toFixed(1).replace(/\.0$/, '')}หมื่น`;
+  if (v < 1000000) return `${(v / 100000).toFixed(1).replace(/\.0$/, '')}แสน`;
+  return `${(v / 1000000).toFixed(1).replace(/\.0$/, '')}ล้าน`;
+}
+
+module.exports = { CONDITIONS, STATUSES, formatPrice, formatDate, phoneHref, lineHref, slugify, shareVersion, platformOf, discountPercent, formatViews };

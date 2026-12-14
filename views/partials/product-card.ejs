@@ -34,11 +34,10 @@
         <% if (off > 0) { %><span class="price-old"><%= fmt.formatPrice(product.original_price) %></span><% } %>
       </div>
       <div class="product-foot">
-        <% if (platform) { %>
-          <span class="product-note"><%- icon('truck') %>ส่งจาก <%= platform.name %></span>
-        <% } else { %>
+        <% if (!platform) { %>
           <span class="condition condition-<%= product.condition %>"><%= fmt.CONDITIONS[product.condition] %></span>
         <% } %>
+        <span class="views" title="เข้าชม <%= Number(product.view_count) || 0 %> ครั้ง" aria-label="เข้าชม <%= Number(product.view_count) || 0 %> ครั้ง"><%- icon('eye') %><%= fmt.formatViews(product.view_count) %></span>
       </div>
     </div>
   </a>

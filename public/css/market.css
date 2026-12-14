@@ -795,3 +795,40 @@ body:has(.mobile-buybar) .site-footer {
   background: #c45a21;
   transform: scale(1.06);
 }
+
+/* ---------- ยอดเข้าชม (ไอคอนรูปตา) ---------- */
+.views {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.views .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.product-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.views-detail {
+  font-size: 0.85rem;
+}
+
+.views-detail .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* การ์ด affiliate: แถวล่างมีแค่ยอดเข้าชม ชิดซ้าย ปุ่มตะกร้าอยู่ขวา */
+.product-card.is-affiliate .product-foot {
+  justify-content: flex-start;
+  min-height: 40px;
+}

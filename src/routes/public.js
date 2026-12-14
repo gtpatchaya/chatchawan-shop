@@ -6,6 +6,25 @@ const areas = require('../lib/areas');
 const router = express.Router();
 const PAGE_SIZE = 12;
 const SORTS = ['newest', 'price_asc', 'price_desc'];
+// บอทค้นหา/บอทดึงตัวอย่างลิงก์ (Google, Facebook, LINE ฯลฯ) ไม่นับเป็นยอดเข้าชม
+const BOT_RE = /bot|crawl|spider|slurp|facebookexternalhit|facebookcatalog|meta-externalagent|embedly|preview|line-poker|whatsapp|telegram|discord|lighthouse|headless|curl|wget|python|axios|node-fetch/i;
+
+// นับยอดเข้าชม 1 ครั้งต่อคนต่อสินค้า (จำไว้ใน cookie ของ session) ไม่นับบอทและเจ้าของร้าน
+function shouldCountView(req, productId) {
+  if (req.method !== 'GET' || isAdminRequest(req)) return false;
+  if (BOT_RE.test(req.get('user-agent') || '')) return false;
+  if (req.get('purpose') === 'prefetch' || req.get('sec-purpose')) return false;
+  const key = productId.slice(0, 8);
+  const seen = Array.isArray(req.session.pv) ? req.session.pv : [];
+  if (seen.includes(key)) return false;
+  req.session.pv = [...seen, key].slice(-40);
+  return true;
+}
+
+function isAdminRequest(req) {
+  return Boolean(req.session && req.session.isAdmin);
+}
+
 const KINDS = { affiliate: 'ของใหม่ราคาดี', own: 'อะไหล่มือสองในร้าน', deals: 'ดีลลดราคา' };
 
 // อ่านตัวกรองจาก query string
@@ -120,6 +139,12 @@ router.get('/product/:id', async (req, res, next) => {
       excludeId: product.id,
       pageSize: 8,
     });
+
+    // นับยอดเข้าชม (ไม่รอผล ลูกค้าไม่ต้องรอ) แล้วโชว์ตัวเลขที่รวมการเข้าชมครั้งนี้แล้ว
+    if (shouldCountView(req, product.id)) {
+      db.countView(product.id);
+      product.view_count = (Number(product.view_count) || 0) + 1;
+    }
 
     const priceText = product.price > 0 ? format.formatPrice(product.price) : 'ติดต่อสอบถามราคา';
     const ogTitle = `${product.title} (${priceText}) | ${res.locals.shop.name}`;

@@ -52,6 +52,7 @@
         <div class="detail-tags">
           <% if (platform) { %><span class="condition condition-like_new">ของใหม่ 100%</span><% } else { %><span class="condition condition-<%= product.condition %>"><%= fmt.CONDITIONS[product.condition] %></span><% } %>
           <span class="status-pill status-<%= product.status %>"><span class="dot"></span><%= fmt.STATUSES[product.status] %></span>
+          <span class="views views-detail"><%- icon('eye') %>เข้าชม <%= (Number(product.view_count) || 0).toLocaleString('th-TH') %> ครั้ง</span>
         </div>
         <h1 class="detail-title"><%= product.title %></h1>
         <% if (product.compatible) { %><p class="detail-compat">ใช้กับรุ่น: <strong><%= product.compatible %></strong></p><% } %>

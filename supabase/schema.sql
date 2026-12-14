@@ -43,6 +43,13 @@ create or replace function public.increment_product_clicks(pid uuid) returns voi
   update public.products set click_count = click_count + 1 where id = pid;
 $$ language sql security definer;
 
+-- นับจำนวนครั้งที่ลูกค้าเปิดดูหน้าสินค้า (โชว์เป็นไอคอนรูปตาบนการ์ดสินค้า)
+alter table public.products add column if not exists view_count int not null default 0;
+
+create or replace function public.increment_product_views(pid uuid) returns void as $$
+  update public.products set view_count = view_count + 1 where id = pid;
+$$ language sql security definer;
+
 create index if not exists products_category_idx on public.products(category_id);
 create index if not exists products_created_idx  on public.products(created_at desc);
 -- หน้าร้านดึงเฉพาะสินค้าที่เผยแพร่ เรียงตามใหม่สุด
