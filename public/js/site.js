@@ -105,6 +105,32 @@
     if (next) next.addEventListener('click', function () { step(1); });
   });
 
+  // แถวการ์ดคลิป Facebook: ปุ่มลูกศรซ้าย/ขวา ซ่อนเมื่อเลื่อนสุดทาง
+  document.querySelectorAll('[data-fb-rail]').forEach(function (wrap) {
+    var track = wrap.querySelector('[data-fb-track]');
+    var prev = wrap.querySelector('[data-fb-prev]');
+    var next = wrap.querySelector('[data-fb-next]');
+    if (!track || !prev || !next) return;
+    function update() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.hidden = track.scrollLeft <= 2;
+      next.hidden = track.scrollLeft >= max;
+    }
+    function step(dir) {
+      var card = track.firstElementChild;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var unit = card ? card.getBoundingClientRect().width + gap : 200;
+      var per = Math.max(1, Math.floor((track.clientWidth + gap) / unit));
+      var target = Math.round(track.scrollLeft / unit + dir * per) * unit;
+      track.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+
   // Product gallery
   document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
     var track = gallery.querySelector('[data-gallery-track]');

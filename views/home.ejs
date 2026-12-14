@@ -28,10 +28,13 @@
 <section class="section market-section fb-posts-section">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title"><%- icon('facebook') %>คลิปความรู้รถจากเพจเรา</h2>
+      <h2 class="section-title"><%- icon('facebook') %>ความรู้เกี่ยวกับรถ</h2>
       <% if (fbPage) { %><a class="link-arrow" href="<%= fbPage %>" target="_blank" rel="noopener">ไปที่เพจ <%- icon('chevronRight') %></a><% } %>
     </div>
-    <div class="fb-rail" data-rail>
+    <div class="fb-rail-wrap" data-fb-rail>
+    <button type="button" class="fb-nav fb-nav-prev" data-fb-prev aria-label="เลื่อนไปทางซ้าย" hidden><%- icon('chevronLeft') %></button>
+    <button type="button" class="fb-nav fb-nav-next" data-fb-next aria-label="เลื่อนไปทางขวา"><%- icon('chevronRight') %></button>
+    <div class="fb-rail" data-fb-track>
       <% fbPosts.forEach(function (u, i) {
            const isVideo = /\/(reel|videos|watch)\b|fb\.watch/i.test(u);
            const src = isVideo
@@ -44,6 +47,7 @@
           <a class="fb-card-link" href="<%= u %>" target="_blank" rel="noopener"><%- icon('facebook') %>ดูบน Facebook</a>
         </div>
       <% }) %>
+    </div>
     </div>
   </div>
 </section>
