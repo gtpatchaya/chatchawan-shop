@@ -58,6 +58,9 @@
         <a href="/products" class="<%= currentPath.startsWith('/product') ? 'active' : '' %>">สินค้าทั้งหมด</a>
         <a href="/area" class="<%= currentPath.startsWith('/area') ? 'active' : '' %>">พื้นที่บริการ</a>
         <a href="/#contact">ติดต่อร้าน</a>
+        <% if (shop.lineId) { %>
+          <a class="btn btn-sm header-promo" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener" title="ติดต่องาน หรือต้องการโปรโมทร้าน ลงโฆษณา ทัก LINE <%= shop.lineId %>"><%- icon('chat') %><span class="promo-long">ติดต่องาน · โปรโมทร้าน / ลงโฆษณา</span><span class="promo-short">ลงโฆษณา</span></a>
+        <% } %>
         <% if (shop.phone) { %>
           <a class="btn btn-primary btn-sm header-call" href="<%= fmt.phoneHref(shop.phone) %>"><%- icon('phone') %><span>โทรหาร้าน</span></a>
         <% } %>
