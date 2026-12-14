@@ -12,6 +12,8 @@ module.exports = {
     address: env.SHOP_ADDRESS || '',
     mapUrl: env.SHOP_MAP_URL || '',
     openHours: env.SHOP_OPEN_HOURS || '',
+    province: env.SHOP_PROVINCE || 'maha-sarakham', // slug จาก src/lib/areas.js
+    shipNote: env.SHOP_SHIP_NOTE || 'จัดส่งทั่วภาคอีสานและทั่วประเทศผ่านขนส่งเอกชน ค่าส่งคิดตามขนาดและน้ำหนัก สอบถามก่อนสั่งได้ทาง LINE หรือโทร',
   },
   supabase: {
     url: env.SUPABASE_URL || '',

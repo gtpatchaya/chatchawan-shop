@@ -6,6 +6,7 @@ const config = require('./config');
 const format = require('./lib/format');
 const settings = require('./lib/settings');
 const { icon } = require('./lib/icons');
+const areas = require('./lib/areas');
 
 const app = express();
 const root = path.join(__dirname, '..');
@@ -61,6 +62,7 @@ app.use(async (req, res, next) => {
   const baseUrl = `${proto}://${host}`;
 
   res.locals.shop = settings.get();
+  res.locals.areas = areas;
   res.locals.fmt = format;
   res.locals.icon = icon;
   res.locals.currentPath = req.path;

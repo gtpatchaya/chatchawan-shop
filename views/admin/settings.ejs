@@ -47,6 +47,18 @@
       <textarea name="address" rows="3" maxlength="400" placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์"><%= shopSettings.address || '' %></textarea>
     </label>
     <label class="field">
+      <span>จังหวัดที่ตั้งร้าน</span>
+      <select name="province">
+        <% provinces.forEach(function (p) { %><option value="<%= p.slug %>" <%= (shopSettings.province || 'maha-sarakham') === p.slug ? 'selected' : '' %>><%= p.name %></option><% }) %>
+      </select>
+      <span class="muted small">ใช้บอก Google ว่าร้านอยู่จังหวัดไหน จะได้ติดค้นหาคนในพื้นที่ก่อน</span>
+    </label>
+    <label class="field">
+      <span>ข้อความเรื่องการจัดส่งต่างจังหวัด</span>
+      <textarea name="ship_note" rows="2" maxlength="300" placeholder="จัดส่งทั่วภาคอีสานและทั่วประเทศผ่านขนส่งเอกชน ..."><%= shopSettings.shipNote || '' %></textarea>
+      <span class="muted small">แสดงในหน้าพื้นที่ให้บริการ (/area) ทุกจังหวัด ถ้าไม่ส่งต่างจังหวัดให้เขียนบอกตรงนี้</span>
+    </label>
+    <label class="field">
       <span>ลิงก์แผนที่ (Google Maps)</span>
       <input type="url" name="map_url" value="<%= shopSettings.mapUrl || '' %>" maxlength="500" placeholder="https://maps.google.com/...">
       <span class="muted small">เปิด Google Maps &rarr; ปักหมุดร้าน &rarr; แชร์ &rarr; คัดลอกลิงก์มาวาง</span>

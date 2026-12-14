@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('../lib/db');
 const format = require('../lib/format');
+const areas = require('../lib/areas');
 
 const router = express.Router();
 const PAGE_SIZE = 12;
@@ -39,8 +40,11 @@ router.get('/', async (req, res, next) => {
     const shareUrl = ogImage
       ? `${res.locals.baseUrl}/?v=${format.shareVersion(ogImage)}`
       : res.locals.canonicalUrl;
+    const near = areas.nearbyNames(shop);
     res.render('home', {
       title: null,
+      fullTitle: `${shop.name} อะไหล่รถยนต์มือสอง ${areas.home(shop).name} ส่งทั่วอีสาน`,
+      metaDescription: `${shop.name} ${shop.tagline} ร้านอะไหล่รถยนต์มือสองและของใหม่ราคาดี ${areas.home(shop).name} บริการลูกค้าทั่วภาคอีสาน ${near} และทุกจังหวัด สอบถามรุ่นรถได้ทาง LINE`,
       ogImage,
       shareUrl,
       categories,
@@ -126,7 +130,7 @@ router.get('/product/:id', async (req, res, next) => {
     const shareUrl = cover
       ? `${res.locals.canonicalUrl}?v=${format.shareVersion(cover.id)}`
       : res.locals.canonicalUrl;
-    const metaDescription = `${product.title} ราคา ${priceText} ${product.compatible ? 'ใช้กับ ' + product.compatible : ''} สภาพ ${format.CONDITIONS[product.condition] || 'มือสอง'} - ร้าน ${res.locals.shop.name} ${res.locals.shop.tagline || ''}`.trim();
+    const metaDescription = `${product.title} ราคา ${priceText} ${product.compatible ? 'ใช้กับ ' + product.compatible : ''} สภาพ ${format.CONDITIONS[product.condition] || 'มือสอง'} - ร้าน ${res.locals.shop.name} ${areas.home(res.locals.shop).name} ส่งทั่วภาคอีสาน`.trim();
 
     res.render('product', {
       title: product.title,
@@ -159,6 +163,74 @@ router.get('/go/:id', async (req, res, next) => {
   }
 });
 
+// หน้าพื้นที่ให้บริการ: รวมทุกจังหวัดในภาคอีสาน
+router.get('/area', async (req, res, next) => {
+  try {
+    const shop = res.locals.shop;
+    const homeProvince = areas.home(shop);
+    res.render('areas', {
+      title: 'พื้นที่ให้บริการ ทั่วภาคอีสาน',
+      metaDescription: `${shop.name} ร้านอะไหล่รถยนต์มือสอง ${homeProvince.name} ให้บริการลูกค้าทั่วภาคอีสาน ${areas.nearbyNames(shop, 6)} และอีก ${areas.PROVINCES.length - 6} จังหวัด ${shop.shipNote || ''}`.trim(),
+      homeProvince,
+      jsonLd: localBusinessLd(res),
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// หน้ารายจังหวัด: ให้ Google จับคู่คำค้นแบบ "อะไหล่มือสอง <จังหวัด>" กับร้านได้
+router.get('/area/:slug', async (req, res, next) => {
+  try {
+    const province = areas.get(req.params.slug);
+    if (!province) return next();
+    const shop = res.locals.shop;
+    const homeProvince = areas.home(shop);
+    const isHome = province.slug === homeProvince.slug;
+    const [latest, dealsRaw] = await Promise.all([
+      db.listProducts({ pageSize: PAGE_SIZE }),
+      db.listProducts({ deals: true, pageSize: 24 }),
+    ]);
+    const deals = dealsRaw.items
+      .filter((p) => format.discountPercent(p) > 0)
+      .sort((a, b) => format.discountPercent(b) - format.discountPercent(a))
+      .slice(0, 10);
+    const name = areas.displayName(province);
+    const title = isHome
+      ? `อะไหล่รถยนต์มือสอง ${name} ร้านเชียงกงใกล้คุณ`
+      : `อะไหล่รถยนต์มือสอง ส่งถึง ${name}`;
+    const metaDescription = isHome
+      ? `${shop.name} ร้านอะไหล่รถยนต์มือสองใน ${province.name} มีหน้าร้านจริง เลือกดูสินค้าพร้อมราคาบนเว็บ มารับเองที่ร้านหรือสั่งส่งได้ ${province.districts.slice(0, 6).join(' ')}`
+      : `หาอะไหล่รถยนต์มือสองใน ${province.name}? ${shop.name} (${homeProvince.name}) จัดส่งถึง ${province.districts.slice(0, 5).join(' ')} และทุกอำเภอ ดูรูปของจริงและราคาบนเว็บ สอบถามรุ่นรถทาง LINE`;
+    const ld = localBusinessLd(res);
+    res.render('area', {
+      title,
+      metaDescription,
+      ogImage: shop.shareImageUrl || shop.heroImageUrl || '',
+      province,
+      homeProvince,
+      isHome,
+      latest,
+      deals,
+      others: areas.PROVINCES.filter((p) => p.slug !== province.slug),
+      jsonLd: [
+        ld,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'หน้าแรก', item: `${res.locals.baseUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'พื้นที่ให้บริการ', item: `${res.locals.baseUrl}/area` },
+            { '@type': 'ListItem', position: 3, name: province.name, item: res.locals.canonicalUrl },
+          ],
+        },
+      ],
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(
     ['User-agent: *', 'Allow: /', 'Disallow: /admin', 'Disallow: /go/', `Sitemap: ${res.locals.baseUrl}/sitemap.xml`, ''].join('\n'),
@@ -174,6 +246,8 @@ router.get('/sitemap.xml', async (req, res, next) => {
       { loc: `${base}/`, priority: '1.0' },
       { loc: `${base}/products`, priority: '0.8' },
       ...Object.keys(KINDS).map((k) => ({ loc: `${base}/products?kind=${k}`, priority: '0.6' })),
+      { loc: `${base}/area`, priority: '0.7' },
+      ...areas.PROVINCES.map((p) => ({ loc: `${base}/area/${p.slug}`, priority: '0.6' })),
       ...categories.map((c) => ({ loc: `${base}/products?category=${encodeURIComponent(c.slug)}`, priority: '0.6' })),
       ...products.map((p) => ({ loc: `${base}/product/${p.id}`, lastmod: p.updated_at, priority: '0.7' })),
     ];
@@ -196,17 +270,25 @@ router.get('/sitemap.xml', async (req, res, next) => {
 
 function localBusinessLd(res) {
   const shop = res.locals.shop;
+  const province = areas.home(shop);
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'AutoPartsStore',
     name: shop.name,
-    description: shop.tagline,
+    description: `${shop.tagline} ร้านอะไหล่รถยนต์มือสอง ${province.name} บริการทั่วภาคอีสาน`,
     url: res.locals.baseUrl,
     image: shop.heroImageUrl || undefined,
     telephone: shop.phone || undefined,
-    address: shop.address ? { '@type': 'PostalAddress', streetAddress: shop.address, addressCountry: 'TH' } : undefined,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: shop.address || undefined,
+      addressRegion: province.name,
+      addressCountry: 'TH',
+    },
     hasMap: shop.mapUrl || undefined,
     openingHours: shop.openHours || undefined,
+    // พื้นที่ให้บริการ = ทุกจังหวัดในภาคอีสาน ให้ Google รู้ว่าร้านรับลูกค้าต่างจังหวัดด้วย
+    areaServed: areas.PROVINCES.map((p) => ({ '@type': 'State', name: `${p.name} ประเทศไทย` })),
     sameAs: [shop.facebookUrl].filter(Boolean),
   };
   return ld;

@@ -7,6 +7,14 @@
           <span class="brand-text"><strong><%= shop.name %></strong><small><%= shop.tagline %></small></span>
         </a>
         <p class="footer-note">สินค้าทุกชิ้นถ่ายจากของจริงในร้าน สอบถามรายละเอียดและสภาพสินค้าได้ก่อนตัดสินใจ</p>
+        <p class="footer-note">ร้านอะไหล่รถยนต์มือสอง <%= areas.home(shop).name %> ให้บริการลูกค้าทั่วภาคอีสาน <%= areas.nearbyNames(shop, 4) %> และทุกจังหวัด</p>
+      </div>
+      <div>
+        <h3>พื้นที่ให้บริการ</h3>
+        <ul class="area-links">
+          <% areas.nearby(shop, 8).forEach(function (p) { %><li><a href="/area/<%= p.slug %>">อะไหล่มือสอง <%= p.name %></a></li><% }) %>
+          <li><a href="/area" class="area-more">ดูทุกจังหวัดในภาคอีสาน</a></li>
+        </ul>
       </div>
       <div>
         <h3>ติดต่อร้าน</h3>

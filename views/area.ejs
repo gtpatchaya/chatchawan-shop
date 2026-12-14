@@ -1,0 +1,80 @@
+<%- include('partials/head') %>
+<% const name = areas.displayName(province); %>
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb"><a href="/">หน้าแรก</a><%- icon('chevronRight') %><a href="/area">พื้นที่ให้บริการ</a><%- icon('chevronRight') %><span><%= province.name %></span></nav>
+    <h1>อะไหล่รถยนต์มือสอง <%= name %></h1>
+    <% if (isHome) { %>
+      <p class="muted"><%= shop.name %> เป็นร้านเชียงกงใน <%= province.name %> มีหน้าร้านจริง ดูรูปของจริงและราคาบนเว็บ แล้วมารับเองที่ร้านหรือให้จัดส่งก็ได้</p>
+    <% } else { %>
+      <p class="muted">ลูกค้าใน <%= province.name %> สั่งอะไหล่มือสองคัดสภาพจาก <%= shop.name %> (<%= homeProvince.name %>) ได้ เลือกสินค้าบนเว็บ ทัก LINE บอกรุ่นรถ แล้วจัดส่งถึงบ้าน</p>
+    <% } %>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="area-facts">
+      <div class="area-fact">
+        <span class="area-fact-icon"><%- icon(isHome ? 'store' : 'truck') %></span>
+        <div>
+          <strong><%= isHome ? 'มารับเองที่ร้านได้' : `จัดส่งถึง ${province.name}` %></strong>
+          <p><%= isHome ? (shop.address || 'สอบถามที่ตั้งร้านได้ทางโทรศัพท์หรือ LINE') : (shop.shipNote || 'สอบถามการจัดส่งได้ทาง LINE หรือโทร') %></p>
+          <% if (isHome && shop.mapUrl) { %><a class="link-arrow" href="<%= shop.mapUrl %>" target="_blank" rel="noopener">เปิดแผนที่ <%- icon('chevronRight') %></a><% } %>
+        </div>
+      </div>
+      <div class="area-fact">
+        <span class="area-fact-icon"><%- icon('pin') %></span>
+        <div>
+          <strong>ครอบคลุมทุกอำเภอใน <%= province.name %></strong>
+          <p class="area-districts"><% province.districts.forEach(function (d) { %><span><%= d %></span><% }) %></p>
+        </div>
+      </div>
+      <div class="area-fact">
+        <span class="area-fact-icon"><%- icon('chat') %></span>
+        <div>
+          <strong>สอบถามก่อนสั่ง</strong>
+          <p>บอกรุ่นรถ ปี และชิ้นส่วนที่ต้องการ ทางร้านเช็คของและแจ้งค่าส่งให้ก่อน</p>
+          <div class="area-fact-actions">
+            <% if (shop.lineId) { %><a class="btn btn-line btn-sm" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %>ทัก LINE</a><% } %>
+            <% if (shop.phone) { %><a class="btn btn-outline btn-sm" href="<%= fmt.phoneHref(shop.phone) %>"><%- icon('phone') %>โทร</a><% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if (deals.length) { %>
+<section class="section market-section deals-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title"><%- icon('flame') %>ดีลเด็ด สั่งส่งถึง <%= province.name %></h2>
+      <a class="link-arrow" href="/products?kind=deals">ดูทั้งหมด <%- icon('chevronRight') %></a>
+    </div>
+    <div class="rail" data-rail>
+      <%- include('partials/product-cards', { products: deals }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section market-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title"><%- icon('star') %>สินค้าล่าสุด</h2>
+      <a class="link-arrow" href="/products">สินค้าทั้งหมด <%- icon('chevronRight') %></a>
+    </div>
+    <%- include('partials/product-grid', { result: latest, query: '' }) %>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <h2 class="area-region">จังหวัดอื่นในภาคอีสาน</h2>
+    <div class="chips area-chips">
+      <% others.forEach(function (p) { %><a class="chip" href="/area/<%= p.slug %>"><%= p.name %></a><% }) %>
+    </div>
+  </div>
+</section>
+<%- include('partials/foot') %>

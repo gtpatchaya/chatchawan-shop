@@ -4,6 +4,7 @@ const db = require('../lib/db');
 const auth = require('../lib/auth');
 const settings = require('../lib/settings');
 const facebook = require('../lib/facebook');
+const areas = require('../lib/areas');
 const { CONDITIONS, STATUSES, slugify, shareVersion } = require('../lib/format');
 
 const router = express.Router();
@@ -260,7 +261,7 @@ router.post('/images/:id/cover', async (req, res, next) => {
 /* ---------------- ตั้งค่าร้าน ---------------- */
 
 router.get('/settings', (req, res) => {
-  res.render('admin/settings', { title: 'ตั้งค่าร้าน', shopSettings: settings.get() });
+  res.render('admin/settings', { title: 'ตั้งค่าร้าน', shopSettings: settings.get(), provinces: areas.PROVINCES });
 });
 
 const settingsUpload = upload.fields([
@@ -284,11 +285,14 @@ router.post('/settings', settingsUpload, async (req, res, next) => {
       ['address', 'shop_address', 400],
       ['map_url', 'shop_map_url', 500],
       ['open_hours', 'shop_open_hours', 120],
+      ['province', 'shop_province', 40],
+      ['ship_note', 'shop_ship_note', 300],
     ];
     const entries = {};
     for (const [field, key, max] of TEXT) {
       if (b[field] !== undefined) entries[key] = str(b[field], max);
     }
+    if (entries.shop_province !== undefined && !areas.get(entries.shop_province)) entries.shop_province = '';
 
     const current = settings.get();
     if (heroFile) {

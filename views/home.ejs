@@ -84,6 +84,20 @@
   </div>
 </section>
 
+<section class="section market-section area-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title"><%- icon('pin') %>ให้บริการทั่วภาคอีสาน</h2>
+      <a class="link-arrow" href="/area">ทุกจังหวัด <%- icon('chevronRight') %></a>
+    </div>
+    <p class="muted area-intro">ร้านตั้งอยู่ที่ <%= areas.displayName(areas.home(shop)) %> ลูกค้าต่างจังหวัดสั่งผ่าน LINE แล้วจัดส่งถึงบ้านได้ เลือกจังหวัดของคุณ</p>
+    <div class="chips area-chips">
+      <% areas.nearby(shop, 10).forEach(function (p, i) { %><a class="chip <%= i === 0 ? 'active' : '' %>" href="/area/<%= p.slug %>"><%= p.name %></a><% }) %>
+      <a class="chip" href="/area">ดูทั้งหมด</a>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <div class="trust-strip">

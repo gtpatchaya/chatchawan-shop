@@ -1,0 +1,48 @@
+<%- include('partials/head') %>
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb"><a href="/">หน้าแรก</a><%- icon('chevronRight') %><span>พื้นที่ให้บริการ</span></nav>
+    <h1>อะไหล่รถยนต์มือสอง ส่งทั่วภาคอีสาน</h1>
+    <p class="muted">ร้านตั้งอยู่ที่ <%= areas.displayName(homeProvince) %> ลูกค้าในจังหวัดอื่นเลือกสินค้าบนเว็บ ทัก LINE แล้วจัดส่งถึงบ้าน เลือกจังหวัดของคุณด้านล่าง</p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <% if (shop.shipNote) { %>
+      <div class="trust-strip area-ship">
+        <div><%- icon('truck') %><span><%= shop.shipNote %></span></div>
+      </div>
+    <% } %>
+    <% areas.REGIONS.forEach(function (region) { %>
+      <h2 class="area-region"><%= region %></h2>
+      <div class="area-grid">
+        <% areas.PROVINCES.filter(function (p) { return p.region === region; }).forEach(function (p) { %>
+          <a class="area-card <%= p.slug === homeProvince.slug ? 'is-home' : '' %>" href="/area/<%= p.slug %>">
+            <span class="area-card-icon"><%- icon(p.slug === homeProvince.slug ? 'store' : 'pin') %></span>
+            <span class="area-card-text">
+              <strong><%= areas.displayName(p) %></strong>
+              <small><%= p.slug === homeProvince.slug ? 'ที่ตั้งร้าน มารับเองได้' : 'จัดส่งถึงบ้าน' %></small>
+            </span>
+          </a>
+        <% }) %>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2>บอกจังหวัดและรุ่นรถ ทางร้านช่วยหาให้</h2>
+        <p>ทั้งอะไหล่มือสองในร้านและของใหม่ราคาดี สอบถามค่าส่งก่อนสั่งได้</p>
+      </div>
+      <div class="cta-actions">
+        <% if (shop.lineId) { %><a class="btn btn-line" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %>ทัก LINE</a><% } %>
+        <% if (shop.phone) { %><a class="btn btn-light" href="<%= fmt.phoneHref(shop.phone) %>"><%- icon('phone') %><%= shop.phone %></a><% } %>
+      </div>
+    </div>
+  </div>
+</section>
+<%- include('partials/foot') %>

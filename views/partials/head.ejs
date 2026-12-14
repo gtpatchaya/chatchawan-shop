@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title ? `${title} | ${shop.name}` : `${shop.name} - ${shop.tagline}` %></title>
+  <title><%= locals.fullTitle || (title ? `${title} | ${shop.name}` : `${shop.name} - ${shop.tagline}`) %></title>
   <meta name="description" content="<%= locals.metaDescription || `${shop.name} ${shop.tagline}` %>">
   <meta name="theme-color" content="#16324f">
   <% if (locals.canonicalUrl) { %><link rel="canonical" href="<%= canonicalUrl %>"><% } %>
@@ -11,7 +11,7 @@
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="<%= locals.ogType || 'website' %>">
   <meta property="og:site_name" content="<%= shop.name %>">
-  <meta property="og:title" content="<%= locals.ogTitle || (title ? `${title} | ${shop.name}` : `${shop.name} - ${shop.tagline}`) %>">
+  <meta property="og:title" content="<%= locals.ogTitle || locals.fullTitle || (title ? `${title} | ${shop.name}` : `${shop.name} - ${shop.tagline}`) %>">
   <meta property="og:description" content="<%= locals.metaDescription || `${shop.name} ${shop.tagline}` %>">
   <% if (locals.shareUrl || locals.canonicalUrl) { %><meta property="og:url" content="<%= locals.shareUrl || canonicalUrl %>"><% } %>
   <% if (locals.ogImage) { %>
@@ -26,7 +26,7 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="<%= locals.ogTitle || (title ? `${title} | ${shop.name}` : `${shop.name} - ${shop.tagline}`) %>">
+  <meta name="twitter:title" content="<%= locals.ogTitle || locals.fullTitle || (title ? `${title} | ${shop.name}` : `${shop.name} - ${shop.tagline}`) %>">
   <meta name="twitter:description" content="<%= locals.metaDescription || `${shop.name} ${shop.tagline}` %>">
   <% if (locals.ogImage) { %><meta name="twitter:image" content="<%= ogImage %>"><% } %>
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
@@ -56,6 +56,7 @@
       <nav class="header-nav" aria-label="เมนูหลัก">
         <a href="/products?kind=deals">ดีลลดราคา</a>
         <a href="/products" class="<%= currentPath.startsWith('/product') ? 'active' : '' %>">สินค้าทั้งหมด</a>
+        <a href="/area" class="<%= currentPath.startsWith('/area') ? 'active' : '' %>">พื้นที่บริการ</a>
         <a href="/#contact">ติดต่อร้าน</a>
         <% if (shop.phone) { %>
           <a class="btn btn-primary btn-sm header-call" href="<%= fmt.phoneHref(shop.phone) %>"><%- icon('phone') %><span>โทรหาร้าน</span></a>
