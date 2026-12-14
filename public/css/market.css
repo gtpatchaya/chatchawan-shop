@@ -970,3 +970,164 @@ body:has(.mobile-buybar) .site-footer {
   color: inherit;
   font-weight: 700;
 }
+
+/* ---------- คู่มือ "ใช้อะไรบ้าง" ---------- */
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 900px) {
+  .guide-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.guide-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.guide-covers {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  aspect-ratio: 3 / 2;
+  background: #f1f3f6;
+}
+
+.guide-covers img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #fff;
+}
+
+.guide-covers img:first-child {
+  grid-row: span 2;
+}
+
+.guide-covers img:only-child {
+  grid-column: span 2;
+}
+
+.guide-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px 12px;
+}
+
+.guide-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.guide-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.8rem;
+  color: var(--price);
+  font-weight: 600;
+}
+
+.guide-meta .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.guide-intro {
+  max-width: 760px;
+  margin: 6px 0 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.guide-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: toc;
+}
+
+.guide-toc li {
+  counter-increment: toc;
+}
+
+.guide-toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e3e7ee;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.guide-toc a::before {
+  content: counter(toc);
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--price);
+  color: #fff;
+  font-size: 0.72rem;
+}
+
+.guide-step {
+  scroll-margin-top: 80px;
+}
+
+.guide-step-head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.guide-step-head h2 {
+  margin: 2px 0 4px;
+  font-size: 1.15rem;
+}
+
+.guide-step-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 760px;
+}
+
+.guide-step-no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--price);
+  color: #fff;
+  font-weight: 700;
+}

@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../lib/db');
 const format = require('../lib/format');
 const areas = require('../lib/areas');
+const guides = require('../lib/guides');
 
 const router = express.Router();
 const PAGE_SIZE = 12;
@@ -39,13 +40,14 @@ async function readFilters(query) {
 
 router.get('/', async (req, res, next) => {
   try {
-    const [categories, featured, latest, dealsRaw, affiliate, own] = await Promise.all([
+    const [categories, featured, latest, dealsRaw, affiliate, own, everything] = await Promise.all([
       db.listCategories(),
       db.listProducts({ featured: true, pageSize: 8 }),
       db.listProducts({ pageSize: PAGE_SIZE }),
       db.listProducts({ deals: true, pageSize: 24 }),
       db.listProducts({ kind: 'affiliate', pageSize: 8 }),
       db.listProducts({ kind: 'own', pageSize: 8 }),
+      db.listProducts({ pageSize: 500 }),
     ]);
     // ดีลเด็ด = มีราคาของใหม่ให้เทียบและถูกกว่าจริง เรียงตามส่วนลดมากไปน้อย
     const deals = dealsRaw.items
@@ -72,6 +74,7 @@ router.get('/', async (req, res, next) => {
       deals,
       affiliate: affiliate.items,
       own: own.items,
+      guides: guides.buildAll(everything.items),
       jsonLd: localBusinessLd(res),
       filters: { q: '', sort: 'newest', category: null, kind: '' },
     });
@@ -262,6 +265,29 @@ router.get('/robots.txt', (req, res) => {
   );
 });
 
+// คู่มือ "ใช้อะไรบ้าง" รวมสินค้าตามงาน
+router.get('/guide/:slug', async (req, res, next) => {
+  try {
+    const base = guides.find(req.params.slug);
+    if (!base) return next();
+    const all = await db.listProducts({ pageSize: 500 });
+    const guide = guides.build(base, all.items);
+    const others = guides.buildAll(all.items).filter((g) => g.slug !== guide.slug);
+    const shop = res.locals.shop;
+    res.render('guide', {
+      title: guide.title,
+      fullTitle: `${guide.title} รวมของที่ต้องใช้ | ${shop.name}`,
+      metaDescription: `${guide.title} ${guide.intro}`.slice(0, 300),
+      ogImage: guide.covers[0] || '',
+      guide,
+      others,
+      filters: { q: '', sort: 'newest', category: null, kind: '' },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/sitemap.xml', async (req, res, next) => {
   try {
     const base = res.locals.baseUrl;
@@ -272,6 +298,7 @@ router.get('/sitemap.xml', async (req, res, next) => {
       { loc: `${base}/products`, priority: '0.8' },
       ...Object.keys(KINDS).map((k) => ({ loc: `${base}/products?kind=${k}`, priority: '0.6' })),
       { loc: `${base}/area`, priority: '0.7' },
+      ...guides.GUIDES.map((g) => ({ loc: `${base}/guide/${g.slug}`, priority: '0.7' })),
       ...areas.PROVINCES.map((p) => ({ loc: `${base}/area/${p.slug}`, priority: '0.6' })),
       ...categories.map((c) => ({ loc: `${base}/products?category=${encodeURIComponent(c.slug)}`, priority: '0.6' })),
       ...products.map((p) => ({ loc: `${base}/product/${p.id}`, lastmod: p.updated_at, priority: '0.7' })),

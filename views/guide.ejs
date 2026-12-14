@@ -1,0 +1,73 @@
+<%- include('partials/head') %>
+
+<section class="page-head guide-head">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="breadcrumb"><a href="/">หน้าแรก</a><%- icon('chevronRight') %><span>คู่มือใช้อะไรบ้าง</span></nav>
+    <h1><%= guide.title %></h1>
+    <p class="guide-intro"><%= guide.intro %></p>
+    <% if (guide.steps.length) { %>
+      <ol class="guide-toc">
+        <% guide.steps.forEach(function (s, i) { %><li><a href="#step-<%= i + 1 %>"><%= s.name %></a></li><% }) %>
+      </ol>
+    <% } %>
+  </div>
+</section>
+
+<% guide.steps.forEach(function (s, i) { %>
+<section class="section market-section guide-step" id="step-<%= i + 1 %>">
+  <div class="container">
+    <div class="guide-step-head">
+      <span class="guide-step-no"><%= i + 1 %></span>
+      <div>
+        <h2><%= s.name %></h2>
+        <p><%= s.tip %></p>
+      </div>
+    </div>
+    <div class="rail" data-rail>
+      <%- include('partials/product-cards', { products: s.products }) %>
+    </div>
+  </div>
+</section>
+<% }) %>
+
+<% if (!guide.steps.length) { %>
+<section class="section"><div class="container"><p class="muted">ตอนนี้ยังไม่มีสินค้าในหมวดนี้ ทัก LINE ถามร้านได้เลย</p></div></section>
+<% } %>
+
+<% if (others.length) { %>
+<section class="section market-section guides-section">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title"><%- icon('wrench') %>คู่มืออื่นๆ</h2></div>
+    <div class="guide-grid">
+      <% others.forEach(function (g) { %>
+        <a class="guide-card" href="/guide/<%= g.slug %>">
+          <span class="guide-covers">
+            <% g.covers.slice(0, 3).forEach(function (src) { %><img src="<%= src %>" alt="" loading="lazy" decoding="async"><% }) %>
+          </span>
+          <span class="guide-body">
+            <span class="guide-title"><%= g.title %></span>
+            <span class="guide-meta"><%= g.steps.length %> ขั้นตอน · <%= g.total %> ชิ้น <%- icon('chevronRight') %></span>
+          </span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <h2>ไม่แน่ใจว่าใช้กับรถรุ่นไหนได้?</h2>
+        <p>บอกยี่ห้อ รุ่น และปีรถมา ทางร้านช่วยเช็คให้ก่อนสั่ง</p>
+      </div>
+      <div class="cta-actions">
+        <% if (shop.lineId) { %><a class="btn btn-line" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %>ทัก LINE</a><% } %>
+        <% if (shop.phone) { %><a class="btn btn-light" href="<%= fmt.phoneHref(shop.phone) %>"><%- icon('phone') %><%= shop.phone %></a><% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/foot') %>

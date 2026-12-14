@@ -53,6 +53,29 @@
 </section>
 <% } %>
 
+<% if (guides.length) { %>
+<section class="section market-section guides-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title"><%- icon('wrench') %>จะทำอะไรกับรถ? เลือกดูของที่ต้องใช้</h2>
+    </div>
+    <div class="guide-grid">
+      <% guides.forEach(function (g) { %>
+        <a class="guide-card" href="/guide/<%= g.slug %>">
+          <span class="guide-covers">
+            <% g.covers.slice(0, 3).forEach(function (src) { %><img src="<%= src %>" alt="" loading="lazy" decoding="async"><% }) %>
+          </span>
+          <span class="guide-body">
+            <span class="guide-title"><%= g.title %></span>
+            <span class="guide-meta"><%= g.steps.length %> ขั้นตอน · <%= g.total %> ชิ้น <%- icon('chevronRight') %></span>
+          </span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
 <section class="section section-tight">
   <div class="container">
     <div class="cat-grid">
