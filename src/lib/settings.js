@@ -15,6 +15,7 @@ const KEYS = {
   openHours: 'shop_open_hours',
   province: 'shop_province',
   shipNote: 'shop_ship_note',
+  fbFeedUrl: 'fb_feed_url',
   heroImageUrl: 'hero_image_url',
   heroImagePath: 'hero_image_path',
   shareImageUrl: 'share_image_url',
@@ -24,6 +25,7 @@ const KEYS = {
 function defaults() {
   return {
     ...config.shop, // name, tagline, phone, lineId, facebookUrl, address, mapUrl, openHours, province, shipNote
+    fbFeedUrl: 'https://www.facebook.com/ruwaidaichaipage',
     heroImageUrl: '',
     heroImagePath: '',
     shareImageUrl: '',

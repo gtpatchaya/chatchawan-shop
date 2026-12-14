@@ -64,6 +64,13 @@
       <span class="muted small">เปิด Google Maps &rarr; ปักหมุดร้าน &rarr; แชร์ &rarr; คัดลอกลิงก์มาวาง</span>
     </label>
 
+    <h2 class="card-title">คอนเทนต์ Facebook หน้าแรก</h2>
+    <label class="field">
+      <span>ลิงก์เพจ Facebook ที่จะดึงโพสต์มาแสดง</span>
+      <input type="url" name="fb_feed_url" value="<%= shopSettings.fbFeedUrl || '' %>" maxlength="300" placeholder="https://www.facebook.com/ชื่อเพจ">
+      <span class="muted small">โพสต์ล่าสุดของเพจนี้จะแสดงด้านบนของหน้าแรก กดดูได้เลย (ต้องเป็นเพจสาธารณะ) เว้นว่างไว้ถ้าไม่อยากแสดง</span>
+    </label>
+
     <div class="form-actions">
       <button class="btn btn-primary btn-lg" type="submit"><%- icon('check') %>บันทึกการตั้งค่า</button>
       <a class="btn btn-ghost" href="/admin">ยกเลิก</a>

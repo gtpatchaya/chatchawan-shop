@@ -19,6 +19,26 @@
   </div>
 </section>
 
+<%
+  const fbFeed = /^https:\/\/(www\.|m\.)?facebook\.com\/[^\s]+$/i.test(shop.fbFeedUrl || '') ? shop.fbFeedUrl.replace('://m.', '://www.') : '';
+%>
+<% if (fbFeed) { %>
+<section class="section market-section fb-feed-section">
+  <div class="container">
+    <div class="section-head">
+      <h2 class="section-title"><%- icon('facebook') %>คอนเทนต์ล่าสุดจากเพจเรา</h2>
+      <a class="link-arrow" href="<%= fbFeed %>" target="_blank" rel="noopener">ไปที่เพจ <%- icon('chevronRight') %></a>
+    </div>
+    <div class="fb-feed">
+      <iframe title="โพสต์ล่าสุดจากเพจ Facebook"
+        src="https://www.facebook.com/plugins/page.php?href=<%= encodeURIComponent(fbFeed) %>&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
+        width="500" height="560" loading="lazy" scrolling="no" allowfullscreen="true"
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+    </div>
+  </div>
+</section>
+<% } %>
+
 <section class="section section-tight">
   <div class="container">
     <div class="cat-grid">

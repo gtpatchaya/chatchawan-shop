@@ -800,15 +800,18 @@ body:has(.mobile-buybar) .site-footer {
 .views {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   font-size: 0.72rem;
-  color: var(--muted);
+  line-height: 1;
+  color: #8a94a3;
   white-space: nowrap;
 }
 
 .views .icon {
+  display: block;
   width: 14px;
   height: 14px;
+  color: #8a94a3;
 }
 
 .product-foot {
@@ -831,4 +834,21 @@ body:has(.mobile-buybar) .site-footer {
 .product-card.is-affiliate .product-foot {
   justify-content: flex-start;
   min-height: 40px;
+}
+
+/* ---------- คอนเทนต์จากเพจ Facebook ---------- */
+.fb-feed {
+  display: flex;
+  justify-content: center;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.fb-feed iframe {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: 560px;
+  border: 0;
 }

@@ -47,6 +47,6 @@
     <% if (shop.lineId) { %><a href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %><span>LINE</span></a><% } %>
     <% if (shop.phone) { %><a href="<%= fmt.phoneHref(shop.phone) %>"><%- icon('phone') %><span>โทร</span></a><% } %>
   </nav>
-  <script src="/js/site.js" defer></script>
+  <script src="/js/site.js?v=<%= assetVersion %>" defer></script>
 </body>
 </html>

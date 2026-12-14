@@ -16,6 +16,9 @@ app.set('views', path.join(root, 'views'));
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
+// เปลี่ยนทุกครั้งที่ deploy ใหม่ ให้เบราว์เซอร์โหลด CSS/JS ตัวใหม่แทนตัวที่ cache ไว้ 7 วัน
+const assetVersion = (process.env.VERCEL_GIT_COMMIT_SHA || Date.now().toString(36)).slice(0, 8);
+
 const supabaseOrigin = config.supabase.url ? new URL(config.supabase.url).origin : '';
 
 app.use(
@@ -27,6 +30,7 @@ app.use(
         styleSrc: ["'self'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         scriptSrc: ["'self'"],
+        frameSrc: ['https://www.facebook.com'],
         formAction: ["'self'"],
         upgradeInsecureRequests: config.isProd ? [] : null,
       },
@@ -65,6 +69,7 @@ app.use(async (req, res, next) => {
   res.locals.areas = areas;
   res.locals.fmt = format;
   res.locals.icon = icon;
+  res.locals.assetVersion = assetVersion;
   res.locals.currentPath = req.path;
   res.locals.baseUrl = baseUrl;
   res.locals.canonicalUrl = `${baseUrl}${req.originalUrl.split('?')[0]}`;
