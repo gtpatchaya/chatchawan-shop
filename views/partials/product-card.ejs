@@ -24,10 +24,10 @@
       <% } %>
     </div>
     <div class="product-body">
-      <h3 class="product-title">
+      <div class="product-title">
         <% if (platform) { %><span class="plat plat-<%= platform.key %>"><%= platform.name %></span><% } else { %><span class="plat plat-own">มือสอง</span><% } %>
         <%= product.title %>
-      </h3>
+      </div>
       <% if (product.compatible) { %><p class="product-compat">ใช้กับ <%= product.compatible %></p><% } %>
       <div class="product-price-row">
         <span class="price"><%= fmt.formatPrice(product.price) %></span>

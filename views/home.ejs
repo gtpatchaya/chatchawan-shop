@@ -13,7 +13,7 @@
       <button class="btn btn-buy btn-sm" type="submit">ค้นหา</button>
     </form>
     <div class="market-hero-copy">
-      <h1>อะไหล่มือสองคัดสภาพ และของใหม่ราคาดี</h1>
+      <h1>อะไหล่รถยนต์มือสอง <%= areas.home(shop).name %> คัดสภาพ และของใหม่ราคาดี</h1>
       <p><%= shop.tagline %></p>
     </div>
   </div>
@@ -128,6 +128,17 @@
     <div class="chips area-chips">
       <% areas.nearby(shop, 10).forEach(function (p, i) { %><a class="chip <%= i === 0 ? 'active' : '' %>" href="/area/<%= p.slug %>"><%= p.name %></a><% }) %>
       <a class="chip" href="/area">ดูทั้งหมด</a>
+    </div>
+  </div>
+</section>
+
+<section class="section market-section about-section">
+  <div class="container">
+    <h2 class="section-title"><%- icon('store') %>ร้าน<%= shop.name %> อะไหล่รถยนต์มือสอง <%= areas.home(shop).name %></h2>
+    <div class="about-text">
+      <p><strong><%= shop.name %></strong> เป็นร้านขายอะไหล่รถยนต์มือสอง (เชียงกง) ที่ <%= areas.displayName(areas.home(shop)) %> คัดอะไหล่สภาพดีจากรถญี่ปุ่นและรถกระบะยอดนิยม เช่น Toyota, Isuzu, Honda, Nissan และ Mitsubishi มีทั้งชิ้นส่วนเครื่องยนต์ ช่วงล่าง ระบบไฟ ไฟหน้าไฟท้าย ตัวถัง ล้อแม็ก และอุปกรณ์ภายในรถ ทุกชิ้นตรวจสภาพก่อนส่งมอบ ราคาเป็นกันเอง</p>
+      <p>นอกจากอะไหล่รถยนต์มือสอง ร้านยังคัดของใหม่ราคาดีสำหรับดูแลรถ เช่น น้ำยาล้างรถ น้ำยาเคลือบสี ผ้าไมโครไฟเบอร์ เครื่องชาร์จแบตเตอรี่ และอุปกรณ์ติดรถ สั่งซื้อผ่าน Shopee หรือ Lazada ได้ทันที</p>
+      <p>ลูกค้าในมหาสารคาม ขอนแก่น ร้อยเอ็ด กาฬสินธุ์ และทุกจังหวัดในภาคอีสาน สอบถามอะไหล่ตามรุ่นรถได้ทาง LINE หรือโทรหาร้าน ทางร้านเช็กของให้และจัดส่งถึงบ้านทั่วประเทศ หาอะไหล่ไม่เจอ บอกรุ่นรถและปีรถมา ทางร้านช่วยหาให้</p>
     </div>
   </div>
 </section>

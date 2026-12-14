@@ -951,3 +951,22 @@ body:has(.mobile-buybar) .site-footer {
     gap: 12px;
   }
 }
+
+/* ---------- เกี่ยวกับร้าน (ข้อความ SEO) ---------- */
+.about-text {
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-text strong {
+  color: inherit;
+  font-weight: 700;
+}
