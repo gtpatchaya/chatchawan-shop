@@ -20,20 +20,30 @@
 </section>
 
 <%
-  const fbFeed = /^https:\/\/(www\.|m\.)?facebook\.com\/[^\s]+$/i.test(shop.fbFeedUrl || '') ? shop.fbFeedUrl.replace('://m.', '://www.') : '';
+  const fbOk = (u) => /^https:\/\/(www\.|m\.|web\.)?facebook\.com\/\S+$/i.test(u) || /^https:\/\/fb\.watch\/\S+$/i.test(u);
+  const fbPage = fbOk(shop.fbFeedUrl || '') ? shop.fbFeedUrl : '';
+  const fbPosts = String(shop.fbPosts || '').split(/\s+/).map((u) => u.trim().replace(/:\/\/(m|web)\./, '://www.')).filter(fbOk).slice(0, 12);
 %>
-<% if (fbFeed) { %>
-<section class="section market-section fb-feed-section">
+<% if (fbPosts.length) { %>
+<section class="section market-section fb-posts-section">
   <div class="container">
     <div class="section-head">
-      <h2 class="section-title"><%- icon('facebook') %>คอนเทนต์ล่าสุดจากเพจเรา</h2>
-      <a class="link-arrow" href="<%= fbFeed %>" target="_blank" rel="noopener">ไปที่เพจ <%- icon('chevronRight') %></a>
+      <h2 class="section-title"><%- icon('facebook') %>คลิปความรู้รถจากเพจเรา</h2>
+      <% if (fbPage) { %><a class="link-arrow" href="<%= fbPage %>" target="_blank" rel="noopener">ไปที่เพจ <%- icon('chevronRight') %></a><% } %>
     </div>
-    <div class="fb-feed">
-      <iframe title="โพสต์ล่าสุดจากเพจ Facebook"
-        src="https://www.facebook.com/plugins/page.php?href=<%= encodeURIComponent(fbFeed) %>&tabs=timeline&width=500&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false"
-        width="500" height="560" loading="lazy" scrolling="no" allowfullscreen="true"
-        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+    <div class="fb-rail" data-rail>
+      <% fbPosts.forEach(function (u, i) {
+           const isVideo = /\/(reel|videos|watch)\b|fb\.watch/i.test(u);
+           const src = isVideo
+             ? 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(u) + '&show_text=false&width=267&height=476'
+             : 'https://www.facebook.com/plugins/post.php?href=' + encodeURIComponent(u) + '&show_text=true&width=350';
+      %>
+        <div class="fb-card <%= isVideo ? 'is-video' : 'is-post' %>">
+          <iframe title="โพสต์จากเพจ Facebook <%= i + 1 %>" src="<%= src %>" loading="lazy" scrolling="no" allowfullscreen="true"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+          <a class="fb-card-link" href="<%= u %>" target="_blank" rel="noopener"><%- icon('facebook') %>ดูบน Facebook</a>
+        </div>
+      <% }) %>
     </div>
   </div>
 </section>

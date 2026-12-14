@@ -836,19 +836,64 @@ body:has(.mobile-buybar) .site-footer {
   min-height: 40px;
 }
 
-/* ---------- คอนเทนต์จากเพจ Facebook ---------- */
-.fb-feed {
+/* ---------- การ์ดโพสต์จากเพจ Facebook ---------- */
+.fb-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 200px;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+}
+
+.fb-card {
+  scroll-snap-align: start;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   background: #fff;
   border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
 
-.fb-feed iframe {
+.fb-card iframe {
   display: block;
   width: 100%;
-  max-width: 500px;
-  height: 560px;
+  aspect-ratio: 9 / 16;
   border: 0;
+  background: #111;
+}
+
+.fb-card.is-post {
+  grid-column: span 1;
+}
+
+.fb-card.is-post iframe {
+  aspect-ratio: auto;
+  height: 356px;
+  background: #fff;
+}
+
+.fb-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  font-size: 0.8rem;
+  color: #1877f2;
+  font-weight: 600;
+}
+
+.fb-card-link .icon {
+  width: 14px;
+  height: 14px;
+}
+
+@media (min-width: 640px) {
+  .fb-rail {
+    grid-auto-columns: 220px;
+    gap: 12px;
+  }
 }

@@ -288,6 +288,7 @@ router.post('/settings', settingsUpload, async (req, res, next) => {
       ['province', 'shop_province', 40],
       ['ship_note', 'shop_ship_note', 300],
       ['fb_feed_url', 'fb_feed_url', 300],
+      ['fb_posts', 'fb_posts', 8000],
     ];
     const entries = {};
     for (const [field, key, max] of TEXT) {

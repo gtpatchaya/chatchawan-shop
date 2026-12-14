@@ -66,9 +66,14 @@
 
     <h2 class="card-title">คอนเทนต์ Facebook หน้าแรก</h2>
     <label class="field">
-      <span>ลิงก์เพจ Facebook ที่จะดึงโพสต์มาแสดง</span>
+      <span>ลิงก์เพจ Facebook</span>
       <input type="url" name="fb_feed_url" value="<%= shopSettings.fbFeedUrl || '' %>" maxlength="300" placeholder="https://www.facebook.com/ชื่อเพจ">
-      <span class="muted small">โพสต์ล่าสุดของเพจนี้จะแสดงด้านบนของหน้าแรก กดดูได้เลย (ต้องเป็นเพจสาธารณะ) เว้นว่างไว้ถ้าไม่อยากแสดง</span>
+      <span class="muted small">ใช้กับปุ่ม "ไปที่เพจ" ด้านบนการ์ดโพสต์</span>
+    </label>
+    <label class="field">
+      <span>โพสต์ / คลิปที่จะแสดง (ลิงก์ละบรรทัด บนสุดแสดงก่อน)</span>
+      <textarea name="fb_posts" rows="8" maxlength="8000" placeholder="https://www.facebook.com/reel/1234567890&#10;https://www.facebook.com/ชื่อเพจ/posts/..."><%= shopSettings.fbPosts || '' %></textarea>
+      <span class="muted small">แต่ละลิงก์จะเป็นการ์ด 1 อันบนหน้าแรก กดดูคลิปบนเว็บได้เลย แสดงสูงสุด 12 อัน ได้ลิงก์จาก Facebook: กด ... ที่โพสต์ &rarr; คัดลอกลิงก์ เว้นว่างไว้ถ้าไม่อยากแสดง</span>
     </label>
 
     <div class="form-actions">
