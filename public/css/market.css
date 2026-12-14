@@ -1322,3 +1322,88 @@ body:has(.mobile-buybar) .site-footer {
 .visit-count strong {
   font-weight: 700;
 }
+
+/* หาช่างใกล้ตำแหน่งลูกค้า */
+.mech-locate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.mech-locate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mech-gmaps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy-2);
+}
+
+.mech-gmaps-link .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.mech-locate-msg {
+  width: 100%;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.mech-locate-msg:empty {
+  display: none;
+}
+
+.mech-map-box {
+  margin-bottom: 12px;
+  background: #fff;
+  border: 1px solid #e6eaf0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mech-map-box[hidden] {
+  display: none;
+}
+
+.mech-map-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+}
+
+.mech-map-head span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.mech-map-box iframe {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 0;
+}
+
+.mech-dist {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e8f5ee;
+  color: #15803d;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mech-dist[hidden] {
+  display: none;
+}

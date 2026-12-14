@@ -80,15 +80,30 @@
   const mechanics = String(shop.mechanics || '').split('\n').map((l) => l.split('|').map((x) => x.trim())).filter((c) => c.length >= 3 && c[1] && /\d{3}/.test(c[2])).map((c) => ({
     area: c[0], name: c[1], phone: c[2], type: c[3] || 'ซ่อมรถทั่วไป', rating: parseFloat(c[4]) || 0, reviews: parseInt(c[5], 10) || 0,
     map: /^https:\/\/(www\.)?google\.[a-z.]+\/maps|^https:\/\/maps\.(app\.)?goo/i.test(c[6] || '') ? c[6] : '',
+    lat: parseFloat(c[7]) || '', lng: parseFloat(c[8]) || '',
   }));
   const mechAreas = [...new Set(mechanics.map((m) => m.area).filter(Boolean))];
+  const mapPlace = mechAreas[0] ? 'อ.' + mechAreas[0] + ' ' + areas.home(shop).name : areas.home(shop).name;
+  const mapSrc = 'https://www.google.com/maps?q=' + encodeURIComponent('อู่ซ่อมรถยนต์ ' + mapPlace) + '&z=13&output=embed';
 %>
-<% if (mechanics.length) { %>
 <section class="section market-section mech-section">
   <div class="container">
     <div class="section-head">
       <h2 class="section-title"><%- icon('wrench') %>เบอร์ช่างใกล้ฉัน</h2>
     </div>
+    <div class="mech-locate" data-mech-locate>
+      <button type="button" class="btn btn-buy mech-locate-btn" data-locate-btn><%- icon('pin') %>หาช่างใกล้ตำแหน่งฉัน</button>
+      <a class="mech-gmaps-link" href="https://www.google.com/maps/search/<%= encodeURIComponent('อู่ซ่อมรถยนต์ใกล้ฉัน') %>" target="_blank" rel="noopener" data-gmaps-link><%- icon('search') %>ค้นใน Google Maps</a>
+      <span class="mech-locate-msg" data-locate-msg role="status"></span>
+    </div>
+    <div class="mech-map-box" data-map-box>
+      <div class="mech-map-head">
+        <strong data-map-title>อู่ซ่อมรถแถว <%= mapPlace %> จาก Google Maps</strong>
+        <span>กดหมุดเพื่อดูชื่อร้าน เบอร์โทร และรีวิว · อยู่ที่อื่นกด "หาช่างใกล้ตำแหน่งฉัน"</span>
+      </div>
+      <iframe title="แผนที่อู่ซ่อมรถ" data-map-frame src="<%= mapSrc %>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <% if (mechanics.length) { %>
     <% if (mechAreas.length > 1) { %>
       <div class="mech-filter" role="tablist" data-mech-filter>
         <button type="button" class="active" data-area="">ทั้งหมด</button>
@@ -100,9 +115,10 @@
       <button type="button" class="fb-nav fb-nav-next" data-fb-next aria-label="เลื่อนไปทางขวา"><%- icon('chevronRight') %></button>
       <div class="mech-rail" data-fb-track>
         <% mechanics.forEach(function (m) { %>
-          <div class="mech-card" data-area="<%= m.area %>">
+          <div class="mech-card" data-area="<%= m.area %>" data-lat="<%= m.lat %>" data-lng="<%= m.lng %>">
             <div class="mech-top">
               <span class="mech-area"><%- icon('pin') %>อ.<%= m.area %></span>
+              <span class="mech-dist" data-dist hidden></span>
               <% if (m.rating) { %><span class="mech-rating" title="คะแนนจาก Google Maps">★ <%= m.rating.toFixed(1) %><small>(<%= m.reviews %>)</small></span><% } %>
             </div>
             <div class="mech-name"><%= m.name %></div>
@@ -115,10 +131,10 @@
         <% }) %>
       </div>
     </div>
+    <% } %>
     <p class="mech-note"><%- icon('shield') %>รายชื่อและคะแนนจาก Google Maps เพื่อช่วยลูกค้าหาช่างใกล้บ้าน ทางร้านไม่ได้รับรองฝีมือหรือราคา แนะนำโทรสอบถามก่อนเข้าไป</p>
   </div>
 </section>
-<% } %>
 
 <section class="section section-tight">
   <div class="container">

@@ -30,7 +30,7 @@ app.use(
         styleSrc: ["'self'", 'https://fonts.googleapis.com'],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         scriptSrc: ["'self'"],
-        frameSrc: ['https://www.facebook.com'],
+        frameSrc: ['https://www.facebook.com', 'https://www.google.com', 'https://maps.google.com'],
         formAction: ["'self'"],
         upgradeInsecureRequests: config.isProd ? [] : null,
       },

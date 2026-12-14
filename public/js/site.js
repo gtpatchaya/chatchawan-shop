@@ -148,6 +148,64 @@
     });
   });
 
+  // หาช่างใกล้ตำแหน่งลูกค้า: ตำแหน่งใช้ในเบราว์เซอร์เท่านั้น ไม่ส่งขึ้นเซิร์ฟเวอร์
+  document.querySelectorAll('[data-mech-locate]').forEach(function (box) {
+    var section = box.closest('section');
+    var btn = box.querySelector('[data-locate-btn]');
+    var msg = box.querySelector('[data-locate-msg]');
+    var gmaps = box.querySelector('[data-gmaps-link]');
+    var mapBox = section.querySelector('[data-map-box]');
+    var frame = section.querySelector('[data-map-frame]');
+    var track = section.querySelector('[data-fb-track]');
+    var q = 'อู่ซ่อมรถยนต์';
+    function km(a, b, c, d) {
+      var r = Math.PI / 180;
+      var x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2);
+      return 12742 * Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y));
+    }
+    btn.addEventListener('click', function () {
+      if (!navigator.geolocation) {
+        msg.textContent = 'เบราว์เซอร์นี้หาตำแหน่งไม่ได้ กด "ค้นใน Google Maps" แทนได้เลย';
+        return;
+      }
+      btn.disabled = true;
+      msg.textContent = 'กำลังหาตำแหน่งของคุณ...';
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        var lat = pos.coords.latitude, lng = pos.coords.longitude;
+        btn.disabled = false;
+        frame.src = 'https://www.google.com/maps?q=' + encodeURIComponent(q) + '&ll=' + lat + ',' + lng + '&z=13&output=embed';
+        var title = section.querySelector('[data-map-title]');
+        if (title) title.textContent = 'อู่ซ่อมรถใกล้ตำแหน่งคุณ จาก Google Maps';
+        gmaps.href = 'https://www.google.com/maps/search/' + encodeURIComponent(q) + '/@' + lat + ',' + lng + ',14z';
+        gmaps.lastChild.textContent = 'เปิดในแอป Google Maps';
+        // เรียงการ์ดช่างในรายชื่อของร้านตามระยะทาง
+        if (track) {
+          var bar = section.querySelector('[data-mech-filter]');
+          if (bar) bar.querySelector('button[data-area=""]').click();
+          var cards = Array.prototype.slice.call(track.querySelectorAll('.mech-card'));
+          cards.forEach(function (c) {
+            var la = parseFloat(c.getAttribute('data-lat')), ln = parseFloat(c.getAttribute('data-lng'));
+            var d = isNaN(la) ? Infinity : km(lat, lng, la, ln);
+            c._d = d;
+            var badge = c.querySelector('[data-dist]');
+            if (badge && d !== Infinity) { badge.textContent = (d < 10 ? d.toFixed(1) : Math.round(d)) + ' กม.'; badge.hidden = false; }
+          });
+          cards.sort(function (a, b) { return a._d - b._d; }).forEach(function (c) { track.appendChild(c); });
+          track.scrollLeft = 0;
+          track.dispatchEvent(new Event('scroll'));
+          var nearest = cards[0] && cards[0]._d;
+          msg.textContent = nearest > 30
+            ? 'อู่ในรายชื่อของร้านอยู่ไกลจากคุณ ดูอู่ใกล้คุณบนแผนที่ด้านบนได้เลย'
+            : 'เรียงอู่ในรายชื่อจากใกล้ไปไกลแล้ว และดูอู่อื่นๆ ใกล้คุณบนแผนที่ได้';
+        }
+        mapBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, function () {
+        btn.disabled = false;
+        msg.textContent = 'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง กด "ค้นใน Google Maps" เพื่อหาอู่ใกล้คุณแทนได้';
+      }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 300000 });
+    });
+  });
+
   // Product gallery
   document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
     var track = gallery.querySelector('[data-gallery-track]');
