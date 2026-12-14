@@ -142,7 +142,9 @@
       <a class="cat-tile cat-tile-hot" href="/products?kind=deals"><span class="cat-icon"><%- icon('flame') %></span><span>ดีลลดราคา</span></a>
       <a class="cat-tile" href="/products?kind=affiliate"><span class="cat-icon"><%- icon('bag') %></span><span>ของใหม่ราคาดี</span></a>
       <a class="cat-tile" href="/products?kind=own"><span class="cat-icon"><%- icon('store') %></span><span>มือสองในร้าน</span></a>
-      <% categories.slice(0, 5).forEach(function (c) { %>
+      <% const truckCat = categories.find(function (c) { return c.slug === 'truck-accessories'; }); %>
+      <% if (truckCat) { %><a class="cat-tile" href="/products?category=truck-accessories"><span class="cat-icon"><%- icon('truck') %></span><span><%= truckCat.name %></span></a><% } %>
+      <% categories.filter(function (c) { return c.slug !== 'truck-accessories'; }).slice(0, truckCat ? 4 : 5).forEach(function (c) { %>
         <a class="cat-tile" href="/products?category=<%= encodeURIComponent(c.slug) %>"><span class="cat-icon"><%- icon(catIcon[c.slug] || 'box') %></span><span><%= c.name %></span></a>
       <% }) %>
     </div>
