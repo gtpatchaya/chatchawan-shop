@@ -2,80 +2,25 @@
    Marketplace look (แนว Shopee / Lazada) - โหลดทับ site.css
    ========================================================== */
 :root {
-  --mk: #ee4d2d;
-  --mk-dark: #d73211;
-  --mk-soft: #fff1ed;
-  --mk-yellow: #ffd54a;
-  --price: #ee4d2d;
-  --accent: #ee4d2d;
-  --accent-soft: #fff1ed;
-  --bg: #f5f5f5;
+  --mk: #16324f;        /* สีหลักของเว็บ (กรมท่า) */
+  --mk-dark: #0f2238;
+  --mk-soft: #e3ecf6;
+  --mk-yellow: #d9692b; /* ป้ายส่วนลด = สีส้มประจำเว็บ */
+  --price: #d9692b;
   --radius: 10px;
   --radius-sm: 8px;
 }
 
-body {
-  background: var(--bg);
-}
-
-/* ---------- Header: orange bar ---------- */
-.site-header {
-  background: var(--mk);
-  color: #fff;
-  border-bottom: 0;
-}
-
-.site-header.scrolled {
-  box-shadow: 0 4px 16px rgba(238, 77, 45, 0.3);
-}
-
-.site-header .brand-mark {
-  background: #fff;
-  color: var(--mk);
-  box-shadow: none;
-}
-
-.site-header .brand-text small {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.header-search {
-  background: #fff;
-  border-color: #fff;
-  color: var(--muted);
-  border-radius: 6px;
-}
-
-.header-nav > a:not(.btn) {
-  color: #fff;
-}
-
-.header-nav > a:not(.btn):hover,
-.header-nav > a.active {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-}
-
-.site-header .btn-primary {
-  background: #fff;
-  color: var(--mk);
-}
-
-.site-header .btn-primary:hover {
-  background: var(--mk-soft);
-  box-shadow: none;
-}
-
 /* ---------- Buttons ---------- */
 .btn-buy {
-  background: var(--mk);
+  background: var(--price);
   color: #fff;
   border-radius: 6px;
 }
 
 .btn-buy:hover {
-  background: var(--mk-dark);
-  box-shadow: 0 6px 16px rgba(238, 77, 45, 0.3);
+  background: #c45a21;
+  box-shadow: 0 6px 16px rgba(217, 105, 43, 0.3);
 }
 
 .btn-line {
@@ -87,11 +32,13 @@ body {
   position: relative;
   overflow: hidden;
   padding: 16px 0 22px;
-  background: linear-gradient(160deg, #ff6a3d, var(--mk) 60%, #c9300f);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(217, 105, 43, 0.35), transparent 45%),
+    linear-gradient(135deg, var(--mk), var(--mk-dark));
 }
 
 .market-hero.has-cover {
-  background: var(--mk);
+  background: var(--mk-dark);
 }
 
 .market-hero .hero-bg {
@@ -113,7 +60,7 @@ body {
   gap: 8px;
   padding: 5px 5px 5px 14px;
   background: #fff;
-  border-radius: 8px;
+  border-radius: 999px;
   color: var(--muted);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
@@ -217,12 +164,12 @@ body {
 }
 
 .cat-tile-hot .cat-icon {
-  background: var(--mk);
+  background: var(--price);
   color: #fff;
 }
 
 .cat-tile-hot span:last-child {
-  color: var(--mk);
+  color: var(--price);
   font-weight: 700;
 }
 
@@ -247,11 +194,11 @@ body {
 }
 
 .section-title .icon {
-  color: var(--mk);
+  color: var(--price);
 }
 
 .market-section .link-arrow {
-  color: var(--mk);
+  color: var(--navy-2);
   font-size: 0.9rem;
 }
 
@@ -317,8 +264,8 @@ body {
 
 .product-card:hover {
   transform: translateY(-2px);
-  border-color: var(--mk);
-  box-shadow: 0 4px 14px rgba(238, 77, 45, 0.18);
+  border-color: var(--navy-2);
+  box-shadow: 0 4px 14px rgba(22, 50, 79, 0.15);
 }
 
 .product-thumb {
@@ -338,8 +285,8 @@ body {
   top: 0;
   right: 0;
   padding: 3px 6px;
-  background: var(--mk-yellow);
-  color: var(--mk);
+  background: var(--price);
+  color: #fff;
   font-size: 0.75rem;
   font-weight: 700;
   border-radius: 0 0 0 6px;
@@ -347,7 +294,7 @@ body {
 }
 
 .badge-new {
-  background: var(--mk);
+  background: var(--green);
   color: #fff;
   top: 8px;
   left: 0;
@@ -386,27 +333,12 @@ body {
   font-size: 0.68rem;
   font-weight: 700;
   line-height: 1.5;
-  color: #fff;
-  background: var(--mk);
-}
-
-.plat-lazada {
-  background: #0f146d;
-}
-
-.plat-tiktok {
-  background: #111;
-}
-
-.plat-line {
-  background: #06c755;
-}
-
-.plat-other {
-  background: #555;
+  color: var(--ink-2);
+  background: var(--surface-2);
 }
 
 .plat-own {
+  color: #fff;
   background: var(--navy);
 }
 
@@ -502,18 +434,8 @@ body {
 }
 
 .kind-tabs a.kind-deals:not(.active) {
-  color: var(--mk);
-  border-color: var(--mk);
-}
-
-.chip.active {
-  background: var(--mk);
-  border-color: var(--mk);
-}
-
-.chip:hover {
-  border-color: var(--mk);
-  color: var(--mk);
+  color: var(--price);
+  border-color: var(--price);
 }
 
 .page-head {
@@ -522,7 +444,7 @@ body {
 
 /* ---------- Detail ---------- */
 .detail-price {
-  background: var(--mk-soft);
+  background: var(--accent-soft);
   box-shadow: none;
 }
 
@@ -531,7 +453,7 @@ body {
 }
 
 .price-save {
-  background: var(--mk);
+  background: var(--price);
   color: #fff;
 }
 
@@ -573,7 +495,7 @@ body {
 }
 
 .trust-strip .icon {
-  color: var(--mk);
+  color: var(--price);
   flex-shrink: 0;
 }
 
