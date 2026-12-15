@@ -1,9 +1,4 @@
 <%- include('partials/head') %>
-<%
-  // ไอคอนหมวดหมู่ตาม slug (ถ้าไม่ตรง ใช้กล่องสินค้า)
-  const catIcon = { engine: 'wrench', suspension: 'car', electrical: 'bolt', body: 'layers', lights: 'lamp', wheels: 'wheel', interior: 'seat', 'truck-accessories': 'truck', others: 'box' };
-%>
-
 <section class="market-hero <%= shop.heroImageUrl ? 'has-cover' : '' %>">
   <% if (shop.heroImageUrl) { %><img class="hero-bg" src="<%= shop.heroImageUrl %>" alt="" aria-hidden="true" fetchpriority="high"><% } %>
   <div class="container">
@@ -25,7 +20,7 @@
   const fbPosts = String(shop.fbPosts || '').split(/\s+/).map((u) => u.trim().replace(/:\/\/(m|web)\./, '://www.')).filter(fbOk).slice(0, 12);
 %>
 <% if (guides.length) { %>
-<section class="section market-section guides-section">
+<section class="section market-section guides-section" id="car-care">
   <div class="container">
     <div class="section-head">
       <h2 class="section-title"><%- icon('wrench') %>ดูแลรถเรากัน</h2>
@@ -86,7 +81,7 @@
   const mapPlace = mechAreas[0] ? 'อ.' + mechAreas[0] + ' ' + areas.home(shop).name : areas.home(shop).name;
   const mapSrc = 'https://www.google.com/maps?q=' + encodeURIComponent('อู่ซ่อมรถยนต์ ' + mapPlace) + '&z=13&output=embed';
 %>
-<section class="section market-section mech-section">
+<section class="section market-section mech-section" id="mechanics">
   <div class="container">
     <div class="section-head">
       <h2 class="section-title"><%- icon('wrench') %>เบอร์ช่างใกล้ฉัน</h2>
@@ -138,16 +133,24 @@
 
 <section class="section section-tight">
   <div class="container">
-    <div class="cat-grid">
-      <a class="cat-tile cat-tile-hot" href="/products?kind=deals"><span class="cat-icon"><%- icon('flame') %></span><span>ดีลลดราคา</span></a>
-      <a class="cat-tile" href="/products?kind=affiliate"><span class="cat-icon"><%- icon('bag') %></span><span>ของใหม่ราคาดี</span></a>
-      <a class="cat-tile" href="/products?kind=own"><span class="cat-icon"><%- icon('store') %></span><span>มือสองในร้าน</span></a>
-      <% const truckCat = categories.find(function (c) { return c.slug === 'truck-accessories'; }); %>
-      <% if (truckCat) { %><a class="cat-tile" href="/products?category=truck-accessories"><span class="cat-icon"><%- icon('truck') %></span><span><%= truckCat.name %></span></a><% } %>
-      <% categories.filter(function (c) { return c.slug !== 'truck-accessories'; }).slice(0, truckCat ? 4 : 5).forEach(function (c) { %>
-        <a class="cat-tile" href="/products?category=<%= encodeURIComponent(c.slug) %>"><span class="cat-icon"><%- icon(catIcon[c.slug] || 'box') %></span><span><%= c.name %></span></a>
+    <%
+      // เมนูหลัก 8 ช่อง จัดตามสถานการณ์ของคนขับรถ (มือถือ 4x2 / จอใหญ่ 8 ช่องแถวเดียว)
+      const tiles = [
+        { href: '/products?kind=deals', icon: 'flame', label: 'ดีลลดราคา', hot: true },
+        { href: '/guide/emergency-kit', icon: 'shield', label: 'ของติดรถ' },
+        { href: '/products?q=' + encodeURIComponent('กล้องติดรถ'), icon: 'camera', label: 'กล้องติดรถ' },
+        { href: '/#mechanics', icon: 'wrench', label: 'เบอร์ช่าง' },
+        { href: '/#car-care', icon: 'alert', label: 'รถเสียทำไง' },
+        { href: '/guide/car-wash', icon: 'droplet', label: 'ล้างรถ' },
+        { href: '/products?category=truck-accessories', icon: 'truck', label: 'แต่งสิบล้อ' },
+        { href: '/products?kind=own', icon: 'store', label: 'มือสองในร้าน' },
+      ];
+    %>
+    <nav class="cat-grid" aria-label="เมนูลัด">
+      <% tiles.forEach(function (t) { %>
+        <a class="cat-tile <%= t.hot ? 'cat-tile-hot' : '' %>" href="<%= t.href %>"><span class="cat-icon"><%- icon(t.icon) %></span><span><%= t.label %></span></a>
       <% }) %>
-    </div>
+    </nav>
   </div>
 </section>
 

@@ -1096,7 +1096,9 @@ body:has(.mobile-buybar) .site-footer {
   font-size: 0.72rem;
 }
 
-.guide-step {
+.guide-step,
+#car-care,
+#mechanics {
   scroll-margin-top: 80px;
 }
 
