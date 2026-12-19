@@ -21,13 +21,13 @@
       <div>
         <span class="model-kicker"><%= m.brand %></span>
         <h2 class="model-title"><a href="<%= m.href %>">ของแต่ง <%= m.name %></a></h2>
-        <p class="model-sub">ไฟหน้า ไฟท้าย กระจังหน้า ตัวขายดี เช็คปีรถให้ตรงรุ่นก่อนสั่ง</p>
+        <p class="model-sub"><%= m.sub || 'ไฟหน้า ไฟท้าย กระจังหน้า ตัวขายดี เช็คปีรถให้ตรงรุ่นก่อนสั่ง' %></p>
       </div>
       <a class="link-arrow" href="<%= m.href %>">ดูของแต่ง <%= m.name %> ทั้งหมด <%- icon('chevronRight') %></a>
     </div>
     <nav class="model-chips" aria-label="หมวดของแต่ง <%= m.name %>">
-      <% ['ไฟหน้า', 'ไฟท้าย', 'กระจัง'].forEach(function (q) { %>
-        <a href="/products?category=<%= m.slug %>&q=<%= encodeURIComponent(q) %>"><%- icon(q === 'กระจัง' ? 'grid' : 'lamp') %><%= q === 'กระจัง' ? 'กระจังหน้า' : q %></a>
+      <% (m.chips || [['ไฟหน้า', 'ไฟหน้า'], ['ไฟท้าย', 'ไฟท้าย'], ['กระจังหน้า', 'กระจัง']]).forEach(function (c) { %>
+        <a href="/products?category=<%= m.slug %>&q=<%= encodeURIComponent(c[1]) %>"><%- icon(m.chips ? 'car' : (c[1] === 'กระจัง' ? 'grid' : 'lamp')) %><%= c[0] %></a>
       <% }) %>
     </nav>
     <div class="rail" data-rail>

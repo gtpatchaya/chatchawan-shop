@@ -44,6 +44,11 @@ const MODELS = [
   { key: 'dmax', slug: 'dmax-accessories', name: 'D-Max', brand: 'ISUZU', href: '/accessories/dmax' },
   { key: 'revo', slug: 'revo-accessories', name: 'Revo', brand: 'TOYOTA', href: '/accessories/revo' },
   { key: 'ranger', slug: 'ranger-accessories', name: 'Ford Ranger', brand: 'FORD', href: '/accessories/ford-ranger' },
+  {
+    key: 'ev', slug: 'ev-accessories', name: 'รถไฟฟ้า EV', brand: 'EV ขายดี TOP 5', href: '/accessories/ev',
+    sub: 'Geely EX2 · MG S5 · Jaecoo 5 · BYD Atto 3 · BYD Dolphin รุ่นขายดีปี 2026',
+    chips: [['Geely EX2', 'Geely EX2'], ['MG S5', 'MG S5'], ['Jaecoo 5', 'Jaecoo'], ['BYD Atto 3', 'Atto 3'], ['BYD Dolphin', 'Dolphin']],
+  },
 ];
 
 router.get('/', async (req, res, next) => {
@@ -394,6 +399,7 @@ function localBusinessLd(res) {
     description: `${shop.tagline} ร้านอะไหล่รถยนต์มือสอง ${province.name} บริการทั่วภาคอีสาน`,
     url: res.locals.baseUrl,
     image: shop.heroImageUrl || undefined,
+    logo: `${res.locals.baseUrl}/img/icon-512.png`,
     telephone: shop.phone || undefined,
     address: {
       '@type': 'PostalAddress',
