@@ -34,6 +34,14 @@
 <section class="section"><div class="container"><p class="muted">ตอนนี้ยังไม่มีสินค้าในหมวดนี้ ทัก LINE ถามร้านได้เลย</p></div></section>
 <% } %>
 
+<% if (locals.groups && groups.length) { %>
+<section class="section market-section">
+  <div class="container">
+    <%- include('partials/fb-groups', { groups: groups, label: guide.short.replace('ของแต่ง', '').trim() }) %>
+  </div>
+</section>
+<% } %>
+
 <% if (locals.articles && articles.length) { %>
 <section class="section market-section">
   <div class="container">

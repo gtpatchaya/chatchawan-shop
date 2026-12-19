@@ -5,6 +5,7 @@ const areas = require('../lib/areas');
 const guides = require('../lib/guides');
 const accessories = require('../lib/accessories');
 const articles = require('../lib/articles');
+const fbgroups = require('../lib/fbgroups');
 
 const router = express.Router();
 const PAGE_SIZE = 12;
@@ -91,6 +92,7 @@ router.get('/', async (req, res, next) => {
       guides: guides.buildAll(everything.items),
       modelSections: MODELS.map((m) => ({
         ...m,
+        groups: fbgroups.forKey(m.key),
         products: everything.items.filter((p) => p.category && p.category.slug === m.slug).slice(0, 12),
       })).filter((m) => m.products.length),
       jsonLd: localBusinessLd(res),
@@ -380,6 +382,7 @@ router.get('/accessories/:slug', async (req, res, next) => {
       others,
       crumb: 'ของแต่งรถ',
       articles: articles.forPath(guide.href),
+      groups: fbgroups.forPage(page.slug),
       filters: { q: '', sort: 'newest', category: null, kind: '' },
       jsonLd: {
         '@context': 'https://schema.org',

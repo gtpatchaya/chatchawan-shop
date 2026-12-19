@@ -30,8 +30,11 @@
         <a href="/products?category=<%= m.slug %>&q=<%= encodeURIComponent(c[1]) %>"><%- icon(m.chips ? 'car' : (c[1] === 'กระจัง' ? 'grid' : 'lamp')) %><%= c[0] %></a>
       <% }) %>
     </nav>
-    <div class="rail" data-rail>
-      <%- include('partials/product-cards', { products: m.products }) %>
+    <div class="model-body">
+      <div class="rail" data-rail>
+        <%- include('partials/product-cards', { products: m.products }) %>
+      </div>
+      <%- include('partials/fb-groups', { groups: m.groups, label: m.name }) %>
     </div>
   </div>
 </section>

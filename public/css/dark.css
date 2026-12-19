@@ -352,3 +352,88 @@ textarea {
 .article-list a:hover {
   border-color: var(--accent);
 }
+
+/* กลุ่ม Facebook ข้างแถวของแต่ง */
+.model-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: 16px;
+  align-items: start;
+}
+
+.fb-groups {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  padding: 14px;
+}
+
+.fb-groups-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.fb-groups-title svg {
+  width: 20px;
+  height: 20px;
+  color: #1877f2;
+  flex: none;
+}
+
+.fb-groups ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.fb-groups a {
+  display: block;
+  padding: 9px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid transparent;
+  color: var(--ink);
+}
+
+.fb-groups a:hover {
+  border-color: #1877f2;
+}
+
+.fb-g-name {
+  display: block;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.fb-g-meta {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.fb-groups-note {
+  margin: 10px 0 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .model-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fb-groups ul {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(210px, 1fr);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
