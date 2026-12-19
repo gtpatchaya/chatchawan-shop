@@ -35,6 +35,7 @@
         <% } %>
       </div>
     </div>
+    <p class="container affiliate-disclosure">ลิงก์สินค้าบางส่วนบนเว็บนี้เป็นลิงก์พันธมิตร (Affiliate) ของ Shopee ร้านได้รับค่าคอมมิชชั่นเมื่อมีการสั่งซื้อ โดยลูกค้าจ่ายราคาเท่าเดิม ช่วยให้ร้านคัดสินค้าดีๆ มาแนะนำต่อได้</p>
     <div class="container footer-bottom">
       <span>&copy; <%= new Date().getFullYear() %> <%= shop.name %></span>
       <% if (locals.visits) { %><span class="visit-count"><%- icon('eye') %>ผู้เข้าชมวันนี้ <strong><%= visits.today.toLocaleString('th-TH') %></strong> · ทั้งหมด <strong><%= visits.total.toLocaleString('th-TH') %></strong> คน</span><% } %>

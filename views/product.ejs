@@ -74,8 +74,9 @@
 
         <div class="detail-actions">
           <% if (hasBuy) { %>
-            <a class="btn btn-buy btn-lg" href="/go/<%= product.id %>" target="_blank" rel="noopener nofollow sponsored"><%- icon('cart') %>ซื้อเลยที่ <%= platform.name %></a>
+            <a class="btn btn-buy btn-lg" href="/go/<%= product.id %>?src=<%= locals.goSrc %>" target="_blank" rel="noopener nofollow sponsored"><%- icon('cart') %>ซื้อเลยที่ <%= platform.name %></a>
             <p class="buy-note"><%- icon('shield') %>สั่งซื้อและชำระเงินผ่าน <%= platform.name %> โดยตรง ได้รับการคุ้มครองผู้ซื้อตามเงื่อนไขของ <%= platform.name %></p>
+            <p class="buy-note affiliate-note">ร้านได้รับค่าคอมมิชชั่นเล็กน้อยเมื่อสั่งผ่านลิงก์นี้ ลูกค้าจ่ายราคาเท่าเดิม ไม่มีค่าใช้จ่ายเพิ่ม</p>
           <% } else { %>
             <% if (shop.lineId) { %><a class="btn btn-line btn-lg" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %>สอบถาม / สั่งซื้อทาง LINE</a><% } %>
             <% if (shop.phone) { %><a class="btn btn-outline btn-lg" href="<%= fmt.phoneHref(shop.phone) %>"><%- icon('phone') %>โทร <%= shop.phone %></a><% } %>
@@ -145,7 +146,7 @@
 <div class="mobile-buybar">
   <div><small>ราคา</small><strong><%= fmt.formatPrice(product.price) %></strong></div>
   <% if (hasBuy) { %>
-    <a class="btn btn-buy" href="/go/<%= product.id %>" target="_blank" rel="noopener nofollow sponsored"><%- icon('cart') %>ซื้อเลย</a>
+    <a class="btn btn-buy" href="/go/<%= product.id %>?src=<%= locals.goSrc %>" target="_blank" rel="noopener nofollow sponsored"><%- icon('cart') %>ซื้อเลย</a>
   <% } else { %>
     <% if (shop.phone) { %><a class="icon-btn icon-btn-lg" href="<%= fmt.phoneHref(shop.phone) %>" aria-label="โทรหาร้าน"><%- icon('phone') %></a><% } %>
     <% if (shop.lineId) { %><a class="btn btn-line" href="<%= fmt.lineHref(shop.lineId) %>" target="_blank" rel="noopener"><%- icon('chat') %>ทัก LINE</a><% } %>

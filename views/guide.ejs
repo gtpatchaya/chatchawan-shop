@@ -34,6 +34,17 @@
 <section class="section"><div class="container"><p class="muted">ตอนนี้ยังไม่มีสินค้าในหมวดนี้ ทัก LINE ถามร้านได้เลย</p></div></section>
 <% } %>
 
+<% if (locals.articles && articles.length) { %>
+<section class="section market-section">
+  <div class="container">
+    <h2 class="section-title"><%- icon('list') %>บทความแนะนำ</h2>
+    <ul class="article-list">
+      <% articles.forEach(function (a) { %><li><a href="/article/<%= a.slug %>"><%= a.title %></a></li><% }) %>
+    </ul>
+  </div>
+</section>
+<% } %>
+
 <% if (guide.faq && guide.faq.length) { %>
 <section class="section market-section faq-section">
   <div class="container">

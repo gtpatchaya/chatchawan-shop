@@ -298,3 +298,57 @@ textarea {
   margin: 8px 0 0;
   color: var(--ink-2);
 }
+
+.affiliate-note {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.affiliate-disclosure {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin: 0 auto 12px;
+  opacity: 0.85;
+}
+
+/* บทความ */
+.article-h {
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+
+.article-body {
+  max-width: 760px;
+  color: var(--ink-2);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+.article-body p {
+  margin: 0 0 10px;
+}
+
+.article-more {
+  margin-top: 16px;
+}
+
+.article-list {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.article-list a {
+  display: block;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.article-list a:hover {
+  border-color: var(--accent);
+}

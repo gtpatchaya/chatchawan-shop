@@ -1,0 +1,55 @@
+<%- include('partials/head') %>
+
+<article class="article">
+  <section class="page-head guide-head">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="breadcrumb"><a href="/">หน้าแรก</a><%- icon('chevronRight') %><a href="<%= article.related %>">ของแต่งรถ</a><%- icon('chevronRight') %><span><%= article.short %></span></nav>
+      <h1><%= article.title %></h1>
+      <p class="guide-intro"><%= article.intro %></p>
+      <ol class="guide-toc">
+        <% article.sections.forEach(function (s, i) { %><li><a href="#s-<%= i + 1 %>"><%= s.h %></a></li><% }) %>
+      </ol>
+    </div>
+  </section>
+
+  <% article.sections.forEach(function (s, i) { %>
+  <section class="section market-section article-section" id="s-<%= i + 1 %>">
+    <div class="container">
+      <h2 class="article-h"><%= s.h %></h2>
+      <div class="article-body">
+        <% s.p.forEach(function (para) { %><p><%= para %></p><% }) %>
+      </div>
+      <% if (s.products.length) { %>
+        <div class="rail" data-rail>
+          <%- include('partials/product-cards', { products: s.products }) %>
+        </div>
+      <% } %>
+    </div>
+  </section>
+  <% }) %>
+
+  <section class="section market-section faq-section">
+    <div class="container">
+      <h2 class="section-title"><%- icon('chat') %>คำถามที่พบบ่อย</h2>
+      <div class="faq-list">
+        <% article.faq.forEach(function (f) { %>
+          <details class="faq-item"><summary><%= f[0] %></summary><p><%= f[1] %></p></details>
+        <% }) %>
+      </div>
+      <p class="article-more"><a class="link-arrow" href="<%= article.related %>">ดูของแต่งทั้งหมดในหมวดนี้ <%- icon('chevronRight') %></a></p>
+    </div>
+  </section>
+</article>
+
+<% if (others.length) { %>
+<section class="section market-section">
+  <div class="container">
+    <h2 class="section-title"><%- icon('list') %>บทความอื่น</h2>
+    <ul class="article-list">
+      <% others.forEach(function (a) { %><li><a href="/article/<%= a.slug %>"><%= a.title %></a></li><% }) %>
+    </ul>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/foot') %>

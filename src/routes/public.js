@@ -4,6 +4,7 @@ const format = require('../lib/format');
 const areas = require('../lib/areas');
 const guides = require('../lib/guides');
 const accessories = require('../lib/accessories');
+const articles = require('../lib/articles');
 
 const router = express.Router();
 const PAGE_SIZE = 12;
@@ -196,12 +197,22 @@ router.get('/product/:id', async (req, res, next) => {
 });
 
 // ปุ่ม "ซื้อเลย" วิ่งผ่านหน้านี้เพื่อนับคลิก แล้วส่งต่อไปยัง Shopee/Lazada ฯลฯ
+// Sub_id ของ Shopee: web-<หมวด>-<หน้าที่กด> เช่น web-dmax-home, web-ev-accev
+// ลิงก์สั้น s.shopee.co.th รับ ?sub_id= แล้วส่งต่อเป็น utm_content ในรายงาน Affiliate
+function withSubId(product, src) {
+  const url = product.affiliate_url;
+  if (!/^https:\/\/s\.shopee\.co\.th\//i.test(url) || /[?&]sub_id=/.test(url)) return url;
+  const clean = (s) => String(s || '').replace(/[^a-z0-9]/gi, '').slice(0, 20);
+  const cat = clean(((product.category && product.category.slug) || 'other').split('-')[0]);
+  return `${url}${url.includes('?') ? '&' : '?'}sub_id=${['web', cat, clean(src) || 'direct'].join('-')}`;
+}
+
 router.get('/go/:id', async (req, res, next) => {
   try {
     const product = await db.getProduct(req.params.id);
     if (!product || !/^https?:\/\//i.test(product.affiliate_url)) return next();
     res.set('Cache-Control', 'no-store');
-    res.redirect(302, product.affiliate_url);
+    res.redirect(302, withSubId(product, req.query.src));
     // นับหลังส่ง redirect แล้ว ลูกค้าไม่ต้องรอ
     db.countClick(product.id);
   } catch (err) {
@@ -306,6 +317,47 @@ router.get('/guide/:slug', async (req, res, next) => {
   }
 });
 
+// บทความเปรียบเทียบ / วิธีเลือก (SEO)
+router.get('/article/:slug', async (req, res, next) => {
+  try {
+    const base = articles.find(req.params.slug);
+    if (!base) return next();
+    const all = await db.listProducts({ pageSize: 500 });
+    const article = articles.build(base, all.items);
+    const site = res.locals.baseUrl;
+    res.render('article', {
+      title: article.title,
+      fullTitle: `${article.title} | ${res.locals.shop.name}`,
+      metaDescription: article.intro.slice(0, 300),
+      ogImage: article.cover,
+      ogType: 'article',
+      article,
+      others: articles.ARTICLES.filter((a) => a.slug !== article.slug),
+      filters: { q: '', sort: 'newest', category: null, kind: '' },
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Article',
+            headline: article.title,
+            description: article.intro,
+            image: article.cover || undefined,
+            mainEntityOfPage: `${site}${article.href}`,
+            author: { '@type': 'Organization', name: res.locals.shop.name, url: site },
+            publisher: { '@type': 'Organization', name: res.locals.shop.name, logo: { '@type': 'ImageObject', url: `${site}/img/icon-512.png` } },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: article.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+          },
+        ],
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 // หน้าของแต่งรายรุ่น (SEO)
 router.get('/accessories/:slug', async (req, res, next) => {
   try {
@@ -327,6 +379,7 @@ router.get('/accessories/:slug', async (req, res, next) => {
       guide,
       others,
       crumb: 'ของแต่งรถ',
+      articles: articles.forPath(guide.href),
       filters: { q: '', sort: 'newest', category: null, kind: '' },
       jsonLd: {
         '@context': 'https://schema.org',
@@ -367,6 +420,7 @@ router.get('/sitemap.xml', async (req, res, next) => {
       ...Object.keys(KINDS).map((k) => ({ loc: `${base}/products?kind=${k}`, priority: '0.6' })),
       { loc: `${base}/area`, priority: '0.7' },
       ...accessories.PAGES.map((g) => ({ loc: `${base}${g.href}`, priority: '0.8' })),
+      ...articles.ARTICLES.map((a) => ({ loc: `${base}/article/${a.slug}`, priority: '0.7' })),
       ...guides.GUIDES.map((g) => ({ loc: `${base}/guide/${g.slug}`, priority: '0.7' })),
       ...areas.PROVINCES.map((p) => ({ loc: `${base}/area/${p.slug}`, priority: '0.6' })),
       ...categories.map((c) => ({ loc: `${base}/products?category=${encodeURIComponent(c.slug)}`, priority: '0.6' })),

@@ -73,6 +73,10 @@ app.use(async (req, res, next) => {
   res.locals.currentPath = req.path;
   res.locals.baseUrl = baseUrl;
   res.locals.canonicalUrl = `${baseUrl}${req.originalUrl.split('?')[0]}`;
+  // หน้าที่ลูกค้ากดปุ่มซื้อ ใช้เป็น Sub_id ของ Shopee Affiliate (ดูในรายงานว่าหน้าไหนขายได้)
+  const seg = req.path.split('/').filter(Boolean);
+  res.locals.goSrc = !seg.length ? 'home' : seg[0] === 'accessories' ? `acc${seg[1] || ''}` : seg[0] === 'products' ? 'list' : seg[0];
+  res.locals.goSrc = res.locals.goSrc.replace(/[^a-z0-9]/gi, '').slice(0, 20);
   res.locals.isAdmin = Boolean(req.session && req.session.isAdmin);
   res.locals.flash = req.session.flash || null;
   if (req.session.flash) req.session.flash = null;
