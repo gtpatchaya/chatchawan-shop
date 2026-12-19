@@ -271,3 +271,30 @@ textarea {
     border-right: 0;
   }
 }
+
+.model-title a {
+  color: inherit;
+}
+
+/* คำถามที่พบบ่อย */
+.faq-list {
+  display: grid;
+  gap: 8px;
+}
+
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  padding: 12px 16px;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.faq-item p {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+}

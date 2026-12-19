@@ -2,7 +2,7 @@
 
 <section class="page-head guide-head">
   <div class="container">
-    <nav class="breadcrumb" aria-label="breadcrumb"><a href="/">หน้าแรก</a><%- icon('chevronRight') %><span>คู่มือใช้อะไรบ้าง</span></nav>
+    <nav class="breadcrumb" aria-label="breadcrumb"><a href="/">หน้าแรก</a><%- icon('chevronRight') %><span><%= locals.crumb || 'คู่มือใช้อะไรบ้าง' %></span></nav>
     <h1><%= guide.title %></h1>
     <p class="guide-intro"><%= guide.intro %></p>
     <% if (guide.steps.length) { %>
@@ -34,19 +34,32 @@
 <section class="section"><div class="container"><p class="muted">ตอนนี้ยังไม่มีสินค้าในหมวดนี้ ทัก LINE ถามร้านได้เลย</p></div></section>
 <% } %>
 
+<% if (guide.faq && guide.faq.length) { %>
+<section class="section market-section faq-section">
+  <div class="container">
+    <div class="section-head"><h2 class="section-title"><%- icon('chat') %>คำถามที่พบบ่อย <%= guide.short %></h2></div>
+    <div class="faq-list">
+      <% guide.faq.forEach(function (f) { %>
+        <details class="faq-item"><summary><%= f[0] %></summary><p><%= f[1] %></p></details>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
 <% if (others.length) { %>
 <section class="section market-section guides-section">
   <div class="container">
-    <div class="section-head"><h2 class="section-title"><%- icon('wrench') %>คู่มืออื่นๆ</h2></div>
+    <div class="section-head"><h2 class="section-title"><%- icon('wrench') %><%= guide.faq ? 'ของแต่งรุ่นอื่น' : 'คู่มืออื่นๆ' %></h2></div>
     <div class="guide-grid">
       <% others.forEach(function (g) { %>
-        <a class="guide-card" href="/guide/<%= g.slug %>">
+        <a class="guide-card" href="<%= g.href || '/guide/' + g.slug %>">
           <span class="guide-covers">
             <% g.covers.slice(0, 3).forEach(function (src) { %><img src="<%= src %>" alt="" loading="lazy" decoding="async"><% }) %>
           </span>
           <span class="guide-body">
             <span class="guide-title"><%= g.title %></span>
-            <span class="guide-meta"><%= g.steps.length %> ขั้นตอน · <%= g.total %> ชิ้น <%- icon('chevronRight') %></span>
+            <span class="guide-meta"><%= g.faq ? g.steps.length + ' หมวด' : g.steps.length + ' ขั้นตอน' %> · <%= g.total %> ชิ้น <%- icon('chevronRight') %></span>
           </span>
         </a>
       <% }) %>

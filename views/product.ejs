@@ -12,7 +12,7 @@
     <nav class="breadcrumb" aria-label="breadcrumb">
       <a href="/">หน้าแรก</a><%- icon('chevronRight') %>
       <a href="/products">สินค้า</a><%- icon('chevronRight') %>
-      <% if (product.category) { %><a href="/products?category=<%= encodeURIComponent(product.category.slug) %>"><%= product.category.name %></a><%- icon('chevronRight') %><% } %>
+      <% if (product.category) { %><a href="<%= locals.accessoryHref || '/products?category=' + encodeURIComponent(product.category.slug) %>"><%= product.category.name %></a><%- icon('chevronRight') %><% } %>
       <span><%= product.title %></span>
     </nav>
 

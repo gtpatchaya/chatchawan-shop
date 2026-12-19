@@ -3,6 +3,7 @@ const db = require('../lib/db');
 const format = require('../lib/format');
 const areas = require('../lib/areas');
 const guides = require('../lib/guides');
+const accessories = require('../lib/accessories');
 
 const router = express.Router();
 const PAGE_SIZE = 12;
@@ -40,9 +41,9 @@ async function readFilters(query) {
 
 // แถวของแต่งกระบะบนหน้าแรก เรียงตามลำดับที่แสดง
 const MODELS = [
-  { key: 'dmax', slug: 'dmax-accessories', name: 'D-Max', brand: 'ISUZU' },
-  { key: 'revo', slug: 'revo-accessories', name: 'Revo', brand: 'TOYOTA' },
-  { key: 'ranger', slug: 'ranger-accessories', name: 'Ford Ranger', brand: 'FORD' },
+  { key: 'dmax', slug: 'dmax-accessories', name: 'D-Max', brand: 'ISUZU', href: '/accessories/dmax' },
+  { key: 'revo', slug: 'revo-accessories', name: 'Revo', brand: 'TOYOTA', href: '/accessories/revo' },
+  { key: 'ranger', slug: 'ranger-accessories', name: 'Ford Ranger', brand: 'FORD', href: '/accessories/ford-ranger' },
 ];
 
 router.get('/', async (req, res, next) => {
@@ -181,6 +182,7 @@ router.get('/product/:id', async (req, res, next) => {
       productPrice: product.price,
       product,
       related: related.items,
+      accessoryHref: product.category && (accessories.bySlugOfCategory(product.category.slug) || {}).href,
       jsonLd: productLd(res, product, ogImage),
     });
   } catch (err) {
@@ -299,6 +301,56 @@ router.get('/guide/:slug', async (req, res, next) => {
   }
 });
 
+// หน้าของแต่งรายรุ่น (SEO)
+router.get('/accessories/:slug', async (req, res, next) => {
+  try {
+    const page = accessories.find(req.params.slug);
+    if (!page) return next();
+    const all = await db.listProducts({ pageSize: 500 });
+    const guide = accessories.build(page, all.items);
+    const others = accessories.buildAll(all.items).filter((g) => g.slug !== guide.slug);
+    const shop = res.locals.shop;
+    const base = res.locals.baseUrl;
+    const items = guide.steps.flatMap((s) => s.products);
+    const prices = items.map((p) => Number(p.price)).filter((n) => n > 0);
+    const from = prices.length ? Math.min(...prices) : 0;
+    res.render('guide', {
+      title: guide.title,
+      fullTitle: `${guide.title} ${items.length} รายการ${from ? ' เริ่ม ' + format.formatPrice(from) : ''} | ${shop.name}`,
+      metaDescription: guide.intro.slice(0, 300),
+      ogImage: guide.covers[0] || '',
+      guide,
+      others,
+      crumb: 'ของแต่งรถ',
+      filters: { q: '', sort: 'newest', category: null, kind: '' },
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'หน้าแรก', item: `${base}/` },
+              { '@type': 'ListItem', position: 2, name: guide.short, item: `${base}${guide.href}` },
+            ],
+          },
+          {
+            '@type': 'ItemList',
+            name: guide.title,
+            numberOfItems: items.length,
+            itemListElement: items.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: `${base}/product/${p.id}`, name: p.title })),
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: guide.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+          },
+        ],
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/sitemap.xml', async (req, res, next) => {
   try {
     const base = res.locals.baseUrl;
@@ -309,6 +361,7 @@ router.get('/sitemap.xml', async (req, res, next) => {
       { loc: `${base}/products`, priority: '0.8' },
       ...Object.keys(KINDS).map((k) => ({ loc: `${base}/products?kind=${k}`, priority: '0.6' })),
       { loc: `${base}/area`, priority: '0.7' },
+      ...accessories.PAGES.map((g) => ({ loc: `${base}${g.href}`, priority: '0.8' })),
       ...guides.GUIDES.map((g) => ({ loc: `${base}/guide/${g.slug}`, priority: '0.7' })),
       ...areas.PROVINCES.map((p) => ({ loc: `${base}/area/${p.slug}`, priority: '0.6' })),
       ...categories.map((c) => ({ loc: `${base}/products?category=${encodeURIComponent(c.slug)}`, priority: '0.6' })),

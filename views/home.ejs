@@ -20,10 +20,10 @@
     <div class="model-head">
       <div>
         <span class="model-kicker"><%= m.brand %></span>
-        <h2 class="model-title">ของแต่ง <%= m.name %></h2>
+        <h2 class="model-title"><a href="<%= m.href %>">ของแต่ง <%= m.name %></a></h2>
         <p class="model-sub">ไฟหน้า ไฟท้าย กระจังหน้า ตัวขายดี เช็คปีรถให้ตรงรุ่นก่อนสั่ง</p>
       </div>
-      <a class="link-arrow" href="/products?category=<%= m.slug %>">ดูทั้งหมด <%- icon('chevronRight') %></a>
+      <a class="link-arrow" href="<%= m.href %>">ดูของแต่ง <%= m.name %> ทั้งหมด <%- icon('chevronRight') %></a>
     </div>
     <nav class="model-chips" aria-label="หมวดของแต่ง <%= m.name %>">
       <% ['ไฟหน้า', 'ไฟท้าย', 'กระจัง'].forEach(function (q) { %>
@@ -45,9 +45,9 @@
         { href: '/products?kind=deals', icon: 'flame', label: 'ดีลลดราคา', hot: true },
         { href: '/guide/emergency-kit', icon: 'shield', label: 'ของติดรถ' },
         { href: '/products?q=' + encodeURIComponent('กล้องติดรถ'), icon: 'camera', label: 'กล้องติดรถ' },
-        { href: '/#dmax', icon: 'car', label: 'แต่ง D-Max' },
-        { href: '/#revo', icon: 'car', label: 'แต่ง Revo' },
-        { href: '/#ranger', icon: 'car', label: 'แต่ง Ranger' },
+        { href: '/accessories/dmax', icon: 'car', label: 'แต่ง D-Max' },
+        { href: '/accessories/revo', icon: 'car', label: 'แต่ง Revo' },
+        { href: '/accessories/ford-ranger', icon: 'car', label: 'แต่ง Ranger' },
         { href: '/products?category=truck-accessories', icon: 'truck', label: 'แต่งสิบล้อ' },
         { href: '/products?kind=own', icon: 'store', label: 'มือสองในร้าน' },
       ];
