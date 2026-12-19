@@ -1,0 +1,273 @@
+/* ==========================================================
+   ธีมโทนดำ (โหลดหลัง site.css และ market.css)
+   ลบไฟล์นี้ออกจาก head.ejs เพื่อกลับเป็นธีมสว่างแบบเดิม
+   ========================================================== */
+:root {
+  color-scheme: dark;
+  --bg: #0b0c0e;
+  --surface: #15171b;
+  --surface-2: #1d2026;
+  --ink: #f2f3f5;
+  --ink-2: #c9ccd3;
+  --muted: #8b919c;
+  --line: #2a2e36;
+  --navy: #e4e6ea;
+  --navy-2: #ff7a2f;
+  --accent: #ff6a1a;
+  --accent-soft: rgba(255, 106, 26, 0.14);
+  --green: #3ccf8e;
+  --green-soft: rgba(60, 207, 142, 0.14);
+  --amber: #f2b84b;
+  --amber-soft: rgba(242, 184, 75, 0.14);
+  --red: #ff5b52;
+  --red-soft: rgba(255, 91, 82, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.35), 0 12px 32px rgba(0, 0, 0, 0.45);
+  --mk: #15171b;
+  --mk-dark: #050506;
+  --mk-soft: #23262d;
+  --mk-yellow: #ff6a1a;
+  --price: #ff7a2f;
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(255, 106, 26, 0.08), transparent 60%),
+    var(--bg);
+}
+
+/* หัวเว็บ */
+.site-header {
+  background: rgba(11, 12, 14, 0.82);
+}
+
+.site-header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, #ff6a1a, #c2410c);
+  color: #fff;
+}
+
+.header-nav > a:not(.btn) {
+  color: var(--ink-2);
+}
+
+/* ปุ่มหลัก: สีส้มเด่นบนพื้นดำ */
+.btn-primary,
+.chip.active,
+.kind-tabs a.active,
+.mech-filter button.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #e85a0c;
+  border-color: #e85a0c;
+}
+
+.btn-light {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* พื้นสีขาวเดิม เปลี่ยนเป็นการ์ดสีเข้ม */
+.market-search,
+.cat-grid,
+.product-thumb,
+.product-card .btn-line.product-card-buy,
+.kind-tabs a,
+.trust-strip,
+.bottom-nav,
+.area-card,
+.area-fact,
+.fb-card,
+.fb-card.is-post iframe,
+.about-text,
+.guide-card,
+.guide-toc a,
+.mech-filter button,
+.mech-card,
+.mech-map-box,
+.model-card {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.product-thumb {
+  background: #fff;
+}
+
+.market-search input {
+  color: var(--ink);
+}
+
+.cat-icon {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.cat-tile-hot .cat-icon {
+  background: var(--accent);
+  color: #fff;
+}
+
+.hero-card-b .icon,
+.condition-good {
+  background: var(--surface-2);
+}
+
+.thumb-empty {
+  color: #4a4f59;
+}
+
+.gallery-nav,
+.fb-nav {
+  background: rgba(21, 23, 27, 0.92);
+  color: var(--ink);
+}
+
+.fb-nav:hover {
+  background: var(--surface-2);
+}
+
+.guide-covers {
+  background: var(--surface-2);
+}
+
+.mobile-buybar {
+  background: rgba(15, 16, 19, 0.94);
+}
+
+.views,
+.views .icon {
+  color: #7b818c;
+}
+
+/* แบนเนอร์และท้ายเว็บ */
+.market-hero {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 106, 26, 0.3), transparent 45%),
+    linear-gradient(135deg, #15171b, #050506);
+}
+
+.cta-band {
+  background:
+    radial-gradient(circle at 85% 0%, rgba(255, 106, 26, 0.28), transparent 50%),
+    linear-gradient(135deg, #17191e, #050506);
+  border: 1px solid var(--line);
+}
+
+.site-footer {
+  background: #050506;
+  border-top: 1px solid var(--line);
+}
+
+/* ฟอร์มทั่วไป */
+input,
+select,
+textarea {
+  background-color: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+::selection {
+  background: rgba(255, 106, 26, 0.35);
+}
+
+/* ของแต่งรายรุ่น (D-Max / Revo / Ranger) */
+.model-section .container {
+  position: relative;
+  padding-top: 22px;
+  padding-bottom: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(600px 220px at 100% 0%, rgba(255, 106, 26, 0.16), transparent 70%),
+    linear-gradient(180deg, #17191e, #0e0f12);
+  overflow: hidden;
+}
+
+.model-section .container::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22px;
+  width: 4px;
+  height: 52px;
+  border-radius: 0 4px 4px 0;
+  background: var(--accent);
+}
+
+.model-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.model-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+.model-title {
+  margin: 2px 0 2px;
+  font-size: clamp(1.35rem, 4vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.model-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.model-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.model-chips a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid #343842;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.model-chips a:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.model-chips .icon {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+}
+
+@media (max-width: 639px) {
+  .model-section .container {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}

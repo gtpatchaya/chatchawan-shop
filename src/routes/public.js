@@ -38,6 +38,13 @@ async function readFilters(query) {
   return { q, sort, page, category, kind };
 }
 
+// แถวของแต่งกระบะบนหน้าแรก เรียงตามลำดับที่แสดง
+const MODELS = [
+  { key: 'dmax', slug: 'dmax-accessories', name: 'D-Max', brand: 'ISUZU' },
+  { key: 'revo', slug: 'revo-accessories', name: 'Revo', brand: 'TOYOTA' },
+  { key: 'ranger', slug: 'ranger-accessories', name: 'Ford Ranger', brand: 'FORD' },
+];
+
 router.get('/', async (req, res, next) => {
   try {
     const [categories, featured, latest, dealsRaw, affiliate, own, everything] = await Promise.all([
@@ -75,6 +82,10 @@ router.get('/', async (req, res, next) => {
       affiliate: affiliate.items,
       own: own.items,
       guides: guides.buildAll(everything.items),
+      modelSections: MODELS.map((m) => ({
+        ...m,
+        products: everything.items.filter((p) => p.category && p.category.slug === m.slug).slice(0, 12),
+      })).filter((m) => m.products.length),
       jsonLd: localBusinessLd(res),
       filters: { q: '', sort: 'newest', category: null, kind: '' },
     });
